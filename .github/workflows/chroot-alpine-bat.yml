@@ -25,16 +25,15 @@ jobs:
           apk add tar xz gcc libc-dev rust cargo
 
           wget https://github.com/sharkdp/bat/archive/v0.24.0.tar.gz
-          install -d src
-          tar xf *.tar.gz -C src --strip-components=1
-          cd src
+          tar xf *.tar.gz --strip-components=1
+
           cargo build --release -vv --target=\$(rustc -vV | sed -n '/host: /p' | cut -c7-)
-          ls
           EOF
 
       - run: curl -LO https://raw.githubusercontent.com/alpinelinux/alpine-chroot-install/master/alpine-chroot-install
       - run: chmod +x alpine-chroot-install
+
       - run: sudo ./alpine-chroot-install -d /alpine -a ${{ matrix.target-arch }}
       - run: /alpine/enter-chroot /bin/sh run.sh
-      - run: /alpine/destroy
+
       - run: ls -l
