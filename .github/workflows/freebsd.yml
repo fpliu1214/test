@@ -43,6 +43,7 @@ jobs:
           operating_system: freebsd
           version: ${{ matrix.freebsd-version }}
           shell: sh
+          run: |
             set -e
 
             COLOR_GREEN='\033[0;32m'
