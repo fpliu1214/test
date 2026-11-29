@@ -166,12 +166,16 @@ jobs:
           version: ${{ matrix.openbsd-version }}
           shell: sh
           run: |
-            run() {
-              printf "\033[0;35m==>\033[0m \033[0;32m%b\n\033[0m" "$*"
-              eval "$@"
-            }
+            set -e
 
-            set -ex
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
 
             id
 
