@@ -1,0 +1,183 @@
+name: system package manager info
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  alpine:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [3.24, latest, edge]
+
+    container: alpine:${{ matrix.tag }}
+
+    steps:
+      - run: command -v dnf
+
+
+  debian:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['13', '12']
+
+    container: debian:${{ matrix.tag }}
+
+    steps:
+      - run: command -v apt-get
+      - run: command -v apt
+
+
+  ubuntu:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['22.04', '24.04', '26.04']
+
+    container: ubuntu:${{ matrix.tag }}
+
+    steps:
+      - run: command -v apt-get
+      - run: command -v apt
+
+
+  linuxmint:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [21.3, 20.1]
+
+    container: linuxmintd/mint${{ matrix.tag }}-amd64
+
+    steps:
+      - run: command -v apt-get
+      - run: command -v apt
+
+
+  fedora:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [42, latest, rawhide]
+
+    container: fedora:${{ matrix.tag }}
+
+    steps:
+      - run: command -v dnf
+
+
+  centos:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [6, 7, 8]
+
+    container: centos:${{ matrix.tag }}
+
+    steps:
+      - run: command -v yum
+
+
+  rockylinux:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['8', '9']
+
+    container: rockylinux:${{ matrix.tag }}
+
+    steps:
+      - run: command -v dnf
+
+
+  openeuler:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['24.03']
+
+    container: openeuler/openeuler:${{ matrix.tag }}
+
+    steps:
+      - run: command -v dnf
+
+
+  archlinux:
+
+    runs-on: ubuntu-latest
+
+    container: archlinux
+
+    steps:
+      - run: command -v pacman
+
+
+  manjaro:
+
+    runs-on: ubuntu-latest
+
+    container: manjarolinux/base
+
+    steps:
+      - run: command -v pacman
+
+
+  gentoo:
+
+    runs-on: ubuntu-latest
+
+    container: madhacking/gentoo
+
+    steps:
+      - run: command -v emerge
+
+
+  opensuse-leap:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ['15.6', '15.5', '15.4', '15.3']
+
+    container: opensuse/leap:${{ matrix.tag }}
+
+    steps:
+      - run: command -v zypper
+
+
+  voidlinux:
+
+    runs-on: ubuntu-latest
+    
+    container: voidlinux/voidlinux
+
+    steps:
+      - run: command -v xbps-install
