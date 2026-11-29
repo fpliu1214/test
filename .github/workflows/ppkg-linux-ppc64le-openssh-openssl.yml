@@ -66,6 +66,7 @@ jobs:
 
           chmod +x run.sh
 
-      # https://github.com/multiarch/qemu-user-static
-      - run: docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-      - run: docker run -v $PWD:$PWD -w $PWD --name alpine ppc64le/alpine sh run.sh
+      - run: sudo apt-get -y update
+      - run: sudo apt-get -y install qemu-user-binfmt
+
+      - run: docker run -v "$PWD:/root" -w /root --name alpine --platform linux/ppc64le ppc64le/alpine bin/sh run.sh

@@ -1,9 +1,10 @@
 name: build openssl for linux-musl-riscv64
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
 
 jobs:
+
   build:
 
     strategy:
@@ -38,6 +39,7 @@ jobs:
           run make --jobs=2 build_libs
           EOF
 
-      # https://github.com/multiarch/qemu-user-static
-      - run: docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-      - run: docker run -v "$PWD:/root" -w /root riscv64/alpine:edge sh run.sh
+      - run: sudo apt-get -y update
+      - run: sudo apt-get -y install qemu-user-binfmt
+
+      - run: docker run -v "$PWD:/root" -w /root riscv64/alpine /bin/sh run.sh

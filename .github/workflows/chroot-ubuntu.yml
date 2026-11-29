@@ -65,9 +65,9 @@ jobs:
       - if: matrix.target-arch != 'x86_64'
         run: |
           sudo apt-get -y update
-          sudo apt-get -y install qemu-user-static
-          sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }}-static ubuntu-rootfs/
-          sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }}-static /bin/sh run.sh
+          sudo apt-get -y install qemu-user-binfmt
+          sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }} ubuntu-rootfs/
+          sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }} /bin/sh run.sh
 
       - run: mv ubuntu-rootfs/sysinfo-*.tar.xz .
 

@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['14.04', '16.04', '18.04', '20.04', '21.04', '22.04', '23.04', '24.04', latest]
+        version: ['14.04', '16.04', '18.04', '20.04', '22.04', '24.04', '26.04', latest]
         target-arch: [x86_64]
           #target-arch: [x86_64, aarch64, ppc64le, riscv64, s390x]
  
@@ -79,21 +79,16 @@ jobs:
           ./b.out
           EOF
 
-      # https://github.com/multiarch/qemu-user-static
-      - if: matrix.target-arch != 'x86_64'
-        run: docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+      - id: arch
+        run: |
+          case ${{ matrix.target-arch }} in
+            x86_64) X= ;;
+            aarch64)X=arm64v8/ ;;
+            *)  X="${{ matrix.target-arch }}/"
+          esac
+          printf 'ARCH=%s\n' "$X" >> "$GITHUB_OUTPUT"
 
-      - if: matrix.target-arch == 'x86_64'
-        run: docker run -v $PWD:/root -w /root --name ubuntu         ubuntu:${{ matrix.version }} sh run.sh
+      - run: sudo apt-get -y update
+      - run: sudo apt-get -y install qemu-user-binfmt
 
-      - if: matrix.target-arch == 'aarch64'
-        run: docker run -v $PWD:/root -w /root --name ubuntu arm64v8/ubuntu:${{ matrix.version }} sh run.sh
-
-      - if: matrix.target-arch == 'ppc64le'
-        run: docker run -v $PWD:/root -w /root --name ubuntu ppc64le/ubuntu:${{ matrix.version }} sh run.sh
-
-      - if: matrix.target-arch == 'riscv64'
-        run: docker run -v $PWD:/root -w /root --name ubuntu riscv64/ubuntu:${{ matrix.version }} sh run.sh
-
-      - if: matrix.target-arch == 's390x'
-        run: docker run -v $PWD:/root -w /root --name ubuntu   s390x/ubuntu:${{ matrix.version }} sh run.sh
+      - run: docker run -v $PWD:/root -w /root --name ubuntu --platform linux/${{ matrix.target-arch }} ${{ steps.arch.outputs.ARCH }}ubuntu:${{ matrix.version }} /bin/sh run.sh

@@ -14,9 +14,9 @@ jobs:
       - run: cat /proc/self/mounts
 
       - run: sudo apt-get -y update
-      - run: sudo apt-get -y install qemu-user-static
+      - run: sudo apt-get -y install qemu-user-binfmt
 
-      - run: dpkg -L qemu-user-static
+      - run: dpkg -L qemu-user-binfmt
       - run: ls /usr/bin/qemu-*
 
       - run: curl -L -o bsdtar https://github.com/leleliu008/bsdtar.exe/releases/download/2025.06.26/bsdtar-3.7.7-linux-x86_64.release

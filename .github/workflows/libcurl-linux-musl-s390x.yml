@@ -1,9 +1,10 @@
 name: build libcurl for linux-musl-s390x
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
 
 jobs:
+
   build:
 
     strategy:
@@ -18,17 +19,13 @@ jobs:
           cat > run.sh <<EOF
           set -e
 
-          COLOR_GREEN='\033[0;32m'        # Green
-          COLOR_PURPLE='\033[0;35m'       # Purple
-          COLOR_OFF='\033[0m'             # Reset
-
-          echo() {
-              printf '%b\n' "\$*"
-          }
+          COLOR_GREEN='\033[0;32m'
+          COLOR_PURPLE='\033[0;35m'
+          COLOR_OFF='\033[0m'
 
           run() {
-              echo "\${COLOR_PURPLE}==>\${COLOR_OFF} \${COLOR_GREEN}\$@\${COLOR_OFF}"
-              eval "\$*"
+              printf '%b\n' "\${COLOR_PURPLE}==>\${COLOR_OFF} \${COLOR_GREEN}\$*\${COLOR_OFF}" >&2
+              "\$@"
           }
 
           run uname -a
@@ -43,6 +40,7 @@ jobs:
           run make --jobs=3
           EOF
 
-      # https://github.com/multiarch/qemu-user-static
-      - run: docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-      - run: docker run -v "$PWD:/root" -w /root s390x/alpine sh run.sh
+      - run: sudo apt-get -y update
+      - run: sudo apt-get -y install qemu-user-binfmt
+
+      - run: docker run -v "$PWD:/root" -w /root s390x/alpine /bin/sh run.sh

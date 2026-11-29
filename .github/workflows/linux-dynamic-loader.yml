@@ -72,9 +72,7 @@ jobs:
       - run: sudo mount --make-rprivate ubuntu-rootfs/dev
 
       - run: sudo apt-get -y update
-      - run: sudo apt-get -y install qemu-user-static binfmt-support
-
-      - run: update-binfmts --enable
+      - run: sudo apt-get -y install qemu-user-binfmt
 
       - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }}-static ubuntu-rootfs/
 
