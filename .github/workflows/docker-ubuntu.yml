@@ -34,4 +34,4 @@ jobs:
       - run: sudo apt-get -y update
       - run: sudo apt-get -y install qemu-user-binfmt
 
-      - run: docker run -v $PWD:/root -w /root --name ubuntu ${{ steps.arch.outputs.ARCH }}ubuntu:${{ matrix.version }} /bin/sh run.sh
+      - run: docker run -v $PWD:/root -w /root --name ubuntu --platform linux/${{ matrix.target-arch }} ${{ steps.arch.outputs.ARCH }}ubuntu:${{ matrix.version }} /bin/sh run.sh
