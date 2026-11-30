@@ -19,9 +19,12 @@ jobs:
       - run: dpkg -L qemu-user-binfmt
       - run: ls /usr/bin/qemu-*
 
-      - run: curl -LO https://mirrors.nju.edu.cn/loongarch/archlinux/iso/latest/archlinux-bootstrap-loong64.tar.gz
+      - run: curl -L -o bsdtar https://github.com/leleliu008/bsdtar.exe/releases/download/2025.06.26/bsdtar-3.7.7-linux-x86_64.release
+      - run: chmod +x   bsdtar
+
+      - run: curl -LO https://mirrors.nju.edu.cn/loongarch/archlinux/iso/latest/archlinux-bootstrap-loong64.tar.zst
       - run: install -d rootfs
-      - run: tar xvf archlinux-bootstrap-loong64.tar.gz -C rootfs --strip-components=1
+      - run: ./bsdtar xvf archlinux-bootstrap-loong64.tar.zst -C rootfs --strip-components=1
 
       - run: sudo install -g `id -g` -o `id -u` /etc/resolv.conf          rootfs/etc/
       - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-loongarch64 rootfs/
