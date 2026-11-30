@@ -42,7 +42,7 @@ jobs:
           id
           pwd
 
-          pacman -Syy --noconfirm
+          pacman -Syy --noconfirm --disable-sandbox
           pacman -S   --noconfirm gcc base-devel
 
           curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
