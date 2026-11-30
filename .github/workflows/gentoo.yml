@@ -26,7 +26,7 @@ jobs:
       - run: emerge --sync
       - run: emerge -g -v dev-vcs/git net-misc/curl sys-devel/gcc
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - run: emerge -s "%^cmake$"
       - run: emerge -s "%^make$"

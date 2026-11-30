@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  cross-compile:
+
+  download:
+
     strategy:
       fail-fast: false
       matrix:
