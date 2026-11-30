@@ -36,6 +36,8 @@ jobs:
       - run: sudo mount --rbind    /dev rootfs/dev
       - run: sudo mount --make-rprivate rootfs/dev
 
+      - run: sudo mount --bind "$PWD/rootfs" "$PWD/rootfs"
+
       - run: |
           cat > rootfs/run.sh <<EOF
           uname -a

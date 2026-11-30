@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['ghcr.io/loong64/alpine:3.22', 'ghcr.io/loong64/debian:trixie', 'ghcr.io/loongarchlinux/archlinux:latest', 'openeuler/openeuler:24.03']
+        image: ['ghcr.io/loong64/alpine:3.24', 'ghcr.io/loong64/debian:trixie', 'ghcr.io/loongarchlinux/archlinux:latest', 'openeuler/openeuler:24.03']
 
     steps:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
