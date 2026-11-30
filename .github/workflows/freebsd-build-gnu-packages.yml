@@ -14,8 +14,8 @@ jobs:
         freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
-      - run: curl -LO https://ftp.gnu.org/gnu/sed/sed-4.10.tar.xz
-      - run: tar xf *.tar.xz --strip-components=1
+      - run: curl -LO https://ftp.gnu.org/gnu/make/make-4.4.1.tar.lz
+      - run: tar xf *.tar.lz --strip-components=1
 
       - uses: cross-platform-actions/action@master
         with:
@@ -39,6 +39,11 @@ jobs:
             run export LDFLAGS='--static'
             run export ac_cv_func_random_r=no
 
-            run ./configure
+            run ./configure --program-prefix=g
             run cat config.log
             run gmake
+
+            run mv gmake ../
+
+            run gmake clean
+            run ../gmake
