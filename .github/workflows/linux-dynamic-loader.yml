@@ -1,4 +1,4 @@
-name: show Linux dynamic loader
+name: dynamic loader
 
 on:
   workflow_dispatch:
@@ -74,9 +74,9 @@ jobs:
       - run: sudo apt-get -y update
       - run: sudo apt-get -y install qemu-user-binfmt
 
-      - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }}-static ubuntu-rootfs/
+      - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }} ubuntu-rootfs/
 
-      - run: sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }}-static /bin/sh run.sh
+      - run: sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }} /bin/sh run.sh
 
 
   musl:
