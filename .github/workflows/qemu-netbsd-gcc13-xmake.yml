@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbsd-version: ['11.0', '10.2', '10.1' '10.0', '9.5', '9.4', '9.3', '9.2']
+        netbsd-version: ['11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
 
     steps:
       - run: curl -LO https://curl.se/ca/cacert.pem
