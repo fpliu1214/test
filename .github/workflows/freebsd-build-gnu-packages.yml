@@ -43,7 +43,7 @@ jobs:
             run cat config.log
             run gmake
 
-            run mv gmake ../
+            run mv make ../gmake
 
-            run gmake clean
+            run ../gmake clean
             run ../gmake
