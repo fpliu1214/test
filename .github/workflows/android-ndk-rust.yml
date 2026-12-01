@@ -48,6 +48,9 @@ jobs:
 
       - run: rustup target add aarch64-linux-android
       - run: cargo build --release --target aarch64-linux-android -vv
+
+      - run: ls target/aarch64-linux-android/release
+
       - run: DESTDIR= PREFIX=$PWD/out SRCDIR=target/aarch64-linux-android/release scripts/install.sh
 
       - run: ${{ env.READELF }} -h out/libexec/bear/bin/bear-driver
