@@ -17,19 +17,22 @@ jobs:
     steps:
       - name: setup Android NDK build environment
         run: |
-          TOOLCHAIN_BASE_DIR=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64
-          TOOLCHAIN_BIN_DIR=$TOOLCHAIN_BASE_DIR/bin
-          SYSROOT=$TOOLCHAIN_BASE_DIR/sysroot
+          TOOLCHAIN_BASE_DIR="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64"
+          TOOLCHAIN_BIN_DIR="$TOOLCHAIN_BASE_DIR/bin"
+          SYSROOT="$TOOLCHAIN_BASE_DIR/sysroot"
+          CC="$TOOLCHAIN_BIN_DIR/aarch64-linux-android21-clang"
+          AR="$TOOLCHAIN_BIN_DIR/llvm-ar"
+          RANLIB="$TOOLCHAIN_BIN_DIR/llvm-ranlib"
+          READELF="$TOOLCHAIN_BIN_DIR/llvm-readelf"
 
-          cat >> "$GITHUB_ENV" <<EOF
-          CC=$TOOLCHAIN_BIN_DIR/aarch64-linux-android21-clang
-          AR=$TOOLCHAIN_BIN_DIR/llvm-ar
-          RANLIB=$TOOLCHAIN_BIN_DIR/llvm-ranlib
-          READELF=$TOOLCHAIN_BIN_DIR/llvm-readelf
-          CFLAGS=--sysroot $SYSROOT -Qunused-arguments -Os -fpic
+          tee "$GITHUB_ENV" <<EOF
+          CC=$CC
+          AR=$AR
+          RANLIB=$RANLIB
+          READELF=$READELF
+          CFLAGS=--sysroot $SYSROOT -Qunused-arguments -Os -fPIC
           CPPFLAGS=--sysroot $SYSROOT -Qunused-arguments
           LDFLAGS=--sysroot $SYSROOT
-          RUSTFLAGS=-Clinker=$CC
           CARGO_TARGET_AARCH64_LINUX_ANDROID_AR=$AR
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CC
           EOF
