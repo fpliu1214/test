@@ -43,7 +43,7 @@ jobs:
       - run: /bin/bash rustup-init.sh -y
 
       - run: rustup target add aarch64-linux-android
-      - run: cargo build --release --target aarch64-linux-android
+      - run: cargo build --release --target aarch64-linux-android -vv
       - run: DESTDIR= PREFIX=$PWD/out SRCDIR=target/aarch64-linux-android/release scripts/install.sh
 
       - run: tree out
