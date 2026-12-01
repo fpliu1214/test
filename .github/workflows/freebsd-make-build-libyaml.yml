@@ -1,0 +1,125 @@
+name: build libyaml on FreebSD using gmake
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  test1:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - run: curl -LO https://github.com/yaml/libyaml/releases/download/0.2.5/yaml-0.2.5.tar.gz
+      - run: tar xf *.tar.gz --strip-components=1
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            run() {
+              printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
+              "$@"
+            }
+
+            set -ex
+
+            run id
+
+            run uname -r
+
+            run sudo pkg install -y gcc gmake
+
+            run ./configure
+            run cat config.log
+            run gmake clean
+            run gmake
+
+
+  test2:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - run: curl -LO https://github.com/yaml/libyaml/releases/download/0.2.5/yaml-0.2.5.tar.gz
+      - run: tar xf *.tar.gz --strip-components=1
+
+      - run: curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2025.07.22/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+      - run: tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            run() {
+              printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
+              "$@"
+            }
+
+            set -ex
+
+            run id
+
+            run uname -r
+
+            run sudo pkg install -y gcc
+
+            run ./configure
+            run cat config.log
+            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake clean
+            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
+
+
+  test2:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - run: curl -LO https://github.com/yaml/libyaml/releases/download/0.2.5/yaml-0.2.5.tar.gz
+      - run: tar xf *.tar.gz --strip-components=1
+
+      - run: curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+      - run: tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            run() {
+              printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
+              "$@"
+            }
+
+            set -ex
+
+            run id
+
+            run uname -r
+
+            run sudo pkg install -y gcc
+
+            run ./configure
+            run cat config.log
+            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake clean
+            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
