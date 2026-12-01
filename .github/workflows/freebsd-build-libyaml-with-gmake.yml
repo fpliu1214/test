@@ -1,4 +1,4 @@
-name: build libyaml on FreebSD using gmake
+name: build libyaml with gmake on FreeBSD
 
 on:
   workflow_dispatch:
@@ -76,8 +76,6 @@ jobs:
 
             run uname -r
 
-            run sudo pkg install -y gcc
-
             run ./configure
             run cat config.log
             run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake clean
@@ -116,8 +114,6 @@ jobs:
             run id
 
             run uname -r
-
-            run sudo pkg install -y gcc
 
             run ./configure
             run cat config.log
