@@ -5,7 +5,7 @@ on:
 
 jobs:
 
-  build:
+  macos:
 
     strategy:
       fail-fast: false
@@ -48,6 +48,64 @@ jobs:
       - run: rustup target add aarch64-linux-android
       - run: cargo build --release --target aarch64-linux-android -vv
       - run: DESTDIR= PREFIX=$PWD/out SRCDIR=target/aarch64-linux-android/release scripts/install.sh
+
+      - run: brew install tree
+
+      - run: tree out
+
+      - run: ${{ env.READELF }} -h out/bin/bear
+      - run: ${{ env.READELF }} -d out/bin/bear
+
+      # https://www.sco.com/developers/gabi/latest/ch4.eheader.html
+      - run: test "$(hexdump -n 20 -e '20/1 "%02X" "\n"' out/bin/bear)" = '7F454C460201010000000000000000000300B700'
+
+
+  linux:
+
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-24.04]
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: setup Android NDK build environment
+        run: |
+          TOOLCHAIN_BASE_DIR="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64"
+          TOOLCHAIN_BIN_DIR="$TOOLCHAIN_BASE_DIR/bin"
+          SYSROOT="$TOOLCHAIN_BASE_DIR/sysroot"
+          CC="$TOOLCHAIN_BIN_DIR/aarch64-linux-android21-clang"
+          AR="$TOOLCHAIN_BIN_DIR/llvm-ar"
+          RANLIB="$TOOLCHAIN_BIN_DIR/llvm-ranlib"
+          READELF="$TOOLCHAIN_BIN_DIR/llvm-readelf"
+
+          tee "$GITHUB_ENV" <<EOF
+          CC=$CC
+          AR=$AR
+          RANLIB=$RANLIB
+          READELF=$READELF
+          CFLAGS=--sysroot $SYSROOT -Qunused-arguments -Os -fPIC
+          CPPFLAGS=--sysroot $SYSROOT -Qunused-arguments
+          LDFLAGS=--sysroot $SYSROOT
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_AR=$AR
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CC
+          EOF
+
+      - uses: actions/checkout@v7
+        with:
+          repository: rizsotto/Bear
+          ref: 7f751eda96960841c2e9c39446fe00ee42034917
+
+      - run: curl -L -o rustup-init.sh https://sh.rustup.rs
+      - run: /bin/bash rustup-init.sh -y
+
+      - run: rustup target add aarch64-linux-android
+      - run: cargo build --release --target aarch64-linux-android -vv
+      - run: DESTDIR= PREFIX=$PWD/out SRCDIR=target/aarch64-linux-android/release scripts/install.sh
+
+      - run: sudo apt-get -y update
+      - run: sudo apt-get -y install tree
 
       - run: tree out
 
