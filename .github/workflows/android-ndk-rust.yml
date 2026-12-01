@@ -39,7 +39,7 @@ jobs:
           ref: 7f751eda96960841c2e9c39446fe00ee42034917
 
       - run: curl -L -o rustup-init.sh https://sh.rustup.rs
-      - run: /bin/bash rustup-init.sh
+      - run: /bin/bash rustup-init.sh -y
 
       - run: rustup target add aarch64-linux-android
       - run: cargo build --release --target aarch64-linux-android
