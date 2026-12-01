@@ -29,6 +29,7 @@ jobs:
           CFLAGS=--sysroot $SYSROOT -Qunused-arguments -Os -fpic
           CPPFLAGS=--sysroot $SYSROOT -Qunused-arguments
           LDFLAGS=--sysroot $SYSROOT
+          RUSTFLAGS=-Clinker=$CC
           CARGO_TARGET_AARCH64_LINUX_ANDROID_AR=$AR
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CC
           EOF
