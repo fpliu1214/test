@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: rizsotto/Bear
-          ref: 7f751eda96960841c2e9c39446fe00ee42034917
+          ref: 0ac9eb0e20f3a06f7e1e26b4cdddbab325aabb1d
 
       - run: curl -L -o rustup-init.sh https://sh.rustup.rs
       - run: bash rustup-init.sh -y
