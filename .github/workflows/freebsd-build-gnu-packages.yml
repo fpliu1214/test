@@ -47,3 +47,17 @@ jobs:
 
             run ../gmake clean
             run ../gmake
+
+            run ../gmake clean
+
+            run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2025.07.22/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+            run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+            run rm      gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+
+            run gmake-4.4.1-freebsd-14.0-amd64/bin/gmake
+            run gmake-4.4.1-freebsd-14.0-amd64/bin/gmake clean
+
+            run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+            run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+
+            run gmake-4.4.1-freebsd-14.0-amd64/bin/gmake
