@@ -84,7 +84,7 @@ jobs:
             run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
 
 
-  test2:
+  test3:
 
     runs-on: ubuntu-latest
 
