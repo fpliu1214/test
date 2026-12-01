@@ -109,8 +109,12 @@ jobs:
 
       - run: tree out
 
-      - run: ${{ env.READELF }} -h out/bin/bear
-      - run: ${{ env.READELF }} -d out/bin/bear
+      - run: ${{ env.READELF }} -h out/libexec/bear/bin/bear-driver
+      - run: ${{ env.READELF }} -d out/libexec/bear/bin/bear-driver
+
+      - run: ${{ env.READELF }} -h out/libexec/bear/bin/bear-wrapper
+      - run: ${{ env.READELF }} -d out/libexec/bear/bin/bear-wrapper
 
       # https://www.sco.com/developers/gabi/latest/ch4.eheader.html
-      - run: test "$(hexdump -n 20 -e '20/1 "%02X" "\n"' out/bin/bear)" = '7F454C460201010000000000000000000300B700'
+      - run: test "$(hexdump -n 20 -e '20/1 "%02X" "\n"' out/libexec/bear/bin/bear-driver)"  = '7F454C460301010000000000000000000300B700'
+      - run: test "$(hexdump -n 20 -e '20/1 "%02X" "\n"' out/libexec/bear/bin/bear-wrapper)" = '7F454C460301010000000000000000000300B700'
