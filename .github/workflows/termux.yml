@@ -89,6 +89,7 @@ jobs:
     env:
       TERMUX_PKG_API_LEVEL: ${{ github.event.inputs.target-api }}
       NDK: /home/runner/lib/android-ndk-r${{ github.event.inputs.ndk-revision }}
+      TERMUX_APP_PACKAGE_MANAGER: apt
 
     steps:
       - uses: actions/checkout@v7
