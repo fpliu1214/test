@@ -99,4 +99,6 @@ jobs:
       - run: install -d /home/runner/lib/
       - run: unzip *.zip -d /home/runner/lib/
 
+      - run: sudo install -g `id -g` -o `id -u` -d /data/
+
       - run: ./build-package.sh -a ${{ github.event.inputs.target-abi }} -I ${{ github.event.inputs.package-name }}
