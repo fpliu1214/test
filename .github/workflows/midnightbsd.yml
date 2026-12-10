@@ -19,61 +19,66 @@ jobs:
           version: ${{ matrix.version }}
           shell: bash
           run: |
-            echo "GITHUB_WORKSPACE=$GITHUB_WORKSPACE"
-            set -x
+            set -e
 
-            uname -s
-            uname -m
-            uname -r
+            run uname -s
+            run uname -m
+            run uname -r
 
-            cat /etc/os-release
+            run cat /etc/os-release
 
-            id
-            pwd
+            run id
+            run pwd
 
-            mport help || true
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v curl  || true
 
-            sudo mport config set url http://ftp.midnightbsd.org/mports/packages/
+            run mport help || true
 
-            mport list
-            mport search curl
-            mport search git
-            mport search gcc
-            mport search bash
-            mport search coreutils
-            mport search findutils
-            mport search awk
-            mport search sed
-            mport search grep
-            mport search tree
-            mport search perl
-            mport search bsdtar
-            mport search pkg-config
-            mport search pkgconf
-            mport search jq
-            mport search yq
-            mport search xz
-            mport search ed
-            mport search go
-            mport search golang
+            run sudo mport config set url http://ftp.midnightbsd.org/mports/packages/
 
-            ls /usr/
-            ls /usr/bin
-            ls /usr/local
-            ls /usr/local/bin
+            run mport list
+            run mport search curl
+            run mport search git
+            run mport search gcc
+            run mport search bash
+            run mport search coreutils
+            run mport search findutils
+            run mport search awk
+            run mport search sed
+            run mport search grep
+            run mport search tree
+            run mport search perl
+            run mport search bsdtar
+            run mport search pkg-config
+            run mport search pkgconf
+            run mport search jq
+            run mport search yq
+            run mport search xz
+            run mport search ed
+            run mport search go
+            run mport search golang
 
-            sudo mport index
-            sudo mport update perl5 || true
-            sudo mport install bash coreutils findutils gawk gsed gnugrep tree jq yq go git curl gcc || true
+            run ls /usr/
+            run ls /usr/bin
+            run ls /usr/local
+            run ls /usr/local/bin
 
-            ls /usr/bin
-            ls /usr/local
-            ls /usr/local/bin
-            ls /usr/libexec/
+            run sudo mport index
+            run sudo mport update perl5 || true
+            run sudo mport install bash coreutils findutils gawk gsed gnugrep tree jq yq go git curl gcc || true
 
-            command -v gcc
-            command -v g++
-            command -v git
+            run ls /usr/bin
+            run ls /usr/local
+            run ls /usr/local/bin
+            run ls /usr/libexec/
+
+            run command -v gcc
+            run command -v g++
+            run command -v git
 
             echo "$PATH"
 

@@ -37,9 +37,10 @@ jobs:
             run uname -r
 
             run command -v cc
-            run command -v clang
-            run command -v fetch
-            run command -v curl
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v curl  || true
 
             run pkg search cmake
             run sudo pkg install -y cmake
