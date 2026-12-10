@@ -17,6 +17,8 @@ jobs:
     container: alpine:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v apk
 
 
@@ -32,6 +34,8 @@ jobs:
     container: debian:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v apt-get
       - run: command -v apt
 
@@ -48,6 +52,8 @@ jobs:
     container: ubuntu:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v apt-get
       - run: command -v apt
 
@@ -64,6 +70,8 @@ jobs:
     container: linuxmintd/mint${{ matrix.tag }}-amd64
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v apt-get
       - run: command -v apt
 
@@ -80,6 +88,8 @@ jobs:
     container: fedora:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v dnf
 
 
@@ -95,7 +105,10 @@ jobs:
     container: centos:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v yum
+      - run: command -v dnf || true
 
 
   rockylinux:
@@ -110,6 +123,8 @@ jobs:
     container: rockylinux:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v dnf
 
 
@@ -125,6 +140,8 @@ jobs:
     container: openeuler/openeuler:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v dnf
 
 
@@ -135,6 +152,8 @@ jobs:
     container: archlinux
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v pacman
 
 
@@ -145,6 +164,8 @@ jobs:
     container: manjarolinux/base
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v pacman
 
 
@@ -155,6 +176,8 @@ jobs:
     container: madhacking/gentoo
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v emerge
 
 
@@ -170,6 +193,8 @@ jobs:
     container: opensuse/leap:${{ matrix.tag }}
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v zypper
 
 
@@ -180,6 +205,8 @@ jobs:
     container: voidlinux/voidlinux
 
     steps:
+      - run: uname -s
+      - run: uname -m
       - run: command -v xbps-install
 
 
@@ -212,6 +239,8 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
@@ -220,6 +249,7 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v bsdtar || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -260,6 +290,8 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
@@ -268,6 +300,7 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v bsdtar || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -303,6 +336,8 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
@@ -311,6 +346,7 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v bsdtar || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -345,6 +381,8 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
@@ -353,6 +391,7 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v bsdtar || true
 
             run cat /etc/installurl
 
@@ -396,6 +435,8 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
@@ -404,3 +445,4 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v bsdtar || true
