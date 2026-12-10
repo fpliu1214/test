@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
 
 jobs:
+
   test:
+
     runs-on: ubuntu-latest
 
     strategy:
@@ -13,31 +15,6 @@ jobs:
         freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
-      - run: |
-          cat > test.c <<EOF
-          #include <stdio.h>
-          #include <sys/types.h>
-          #include <sys/sysctl.h>
-          int main(int argc, char* argv[]) {
-            const int mib[] = { CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1 };
-
-            size_t len = 0U;
-
-            if (sysctl(mib, 4, NULL, &len, NULL, 0) < 0) {
-                return -1;
-            }
-
-            char buf[len];
-
-            if (sysctl(mib, 4, buf, &len, NULL, 0) < 0) {
-                return -2;
-            }
-
-            puts(buf);
-            return 0;
-          }
-          EOF
-
       - uses: cross-platform-actions/action@master
         with:
           operating_system: freebsd
@@ -55,23 +32,20 @@ jobs:
                 "$@"
             }
 
-            id
+            run id
 
-            uname -r
+            run uname -r
 
-            pkg search cmake
-            sudo pkg install -y cmake
+            run command -v curl
 
-            exit
+            run pkg search cmake
+            run sudo pkg install -y cmake
 
-            sudo pkg install -y curl libnghttp2 gcc
+            run sudo pkg install -y curl libnghttp2 gcc
 
-            ls /usr/local/
-            ls /usr/local/bin/
-            ls /usr/local/libexec/
-
-            gcc test.c
-            ./a.out
+            run ls /usr/local/
+            run ls /usr/local/bin/
+            run ls /usr/local/libexec/
 
             curl -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.40.2/perl-5.40.2-freebsd-${{ matrix.freebsd-version }}-amd64.tar.xz
             install -d perl/

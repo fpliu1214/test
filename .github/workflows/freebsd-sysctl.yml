@@ -1,0 +1,69 @@
+name: FreeBSD sysctl
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  test:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - run: |
+          cat > test.c <<EOF
+          #include <stdio.h>
+          #include <sys/types.h>
+          #include <sys/sysctl.h>
+          int main(int argc, char* argv[]) {
+            const int mib[] = { CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1 };
+
+            size_t len = 0U;
+
+            if (sysctl(mib, 4, NULL, &len, NULL, 0) < 0) {
+                return -1;
+            }
+
+            char buf[len];
+
+            if (sysctl(mib, 4, buf, &len, NULL, 0) < 0) {
+                return -2;
+            }
+
+            puts(buf);
+            return 0;
+          }
+          EOF
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run gcc test.c
+
+            run ./a.out
+
+            command -v curl
+            command -v gcc
