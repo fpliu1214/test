@@ -24,7 +24,7 @@ jobs:
           sync: rsync
           copyback: true
           run: |
-            set -x
+            set -e
 
             COLOR_GREEN='\033[0;32m'
             COLOR_PURPLE='\033[0;35m'
@@ -45,7 +45,6 @@ jobs:
             run pwd
 
             command -v cc
-            command -v clang
             command -v fetch
             command -v curl
 
