@@ -1,0 +1,47 @@
+name: ppkg on DragonFlyBSD
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  ppkg:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['6.4.0', '6.4.1', '6.4.2']
+
+    steps:
+      - run: curl -LO https://raw.githubusercontent.com/leleliu008/test/master/ppkg
+      - run: chmod a+x ppkg
+
+      - uses: vmactions/dragonflybsd-vm@v1
+        with:
+          release: "${{ matrix.version }}"
+          usesh: true
+          sync: rsync
+          copyback: true
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run ./ppkg setup --syspm
+            run ./ppkg update
+            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 --static
+            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 .tar.xz
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: uppm---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          path: uppm-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
