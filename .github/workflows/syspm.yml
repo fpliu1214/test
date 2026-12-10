@@ -215,10 +215,11 @@ jobs:
             run uname -r
 
             command -v cc
-            command -v clang
-            command -v fetch
-            command -v curl
-
+            command -v gcc   || true
+            command -v clang || true
+            command -v fetch || true
+            command -v ftp   || true
+            command -v curl  || true
 
   openbsd:
 
@@ -252,9 +253,11 @@ jobs:
             run uname -r
 
             command -v cc
-            command -v clang
-            command -v ftp
-            command -v curl
+            command -v gcc   || true
+            command -v clang || true
+            command -v fetch || true
+            command -v ftp   || true
+            command -v curl  || true
 
             run cat /etc/installurl
 
@@ -301,6 +304,8 @@ jobs:
             run uname -r
 
             command -v cc
-            command -v clang
-            command -v ftp
-            command -v curl
+            command -v gcc   || true
+            command -v clang || true
+            command -v fetch || true
+            command -v ftp   || true
+            command -v curl  || true
