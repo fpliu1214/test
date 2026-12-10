@@ -15,7 +15,7 @@ jobs:
         version: ['6.4.0', '6.4.1', '6.4.2']
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/test/master/ppkg
+      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
       - run: chmod a+x ppkg
 
       - uses: vmactions/dragonflybsd-vm@v1
