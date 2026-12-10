@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
 
 jobs:
+
   test:
+
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        netbsd-version: ['10.1', '10.0', '9.4', '9.3', '9.2']
+        netbsd-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
 
     steps:
       - run: curl -LO https://curl.se/ca/cacert.pem
@@ -68,9 +70,25 @@ jobs:
           version: ${{ matrix.netbsd-version }}
           shell: bash
           run: |
-            set -ex
+            set -e
 
-            uname -r
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run command -v cc
+            run command -v clang
+            run command -v fetch
+            run command -v curl
 
             export SSL_CERT_FILE="$PWD/cacert.pem"
 

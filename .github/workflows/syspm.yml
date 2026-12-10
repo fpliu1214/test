@@ -181,3 +181,126 @@ jobs:
 
     steps:
       - run: command -v xbps-install
+
+
+  freebsd:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            command -v cc
+            command -v clang
+            command -v fetch
+            command -v curl
+
+
+  openbsd:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: openbsd
+          version: ${{ matrix.openbsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            command -v cc
+            command -v clang
+            command -v ftp
+            command -v curl
+
+            run cat /etc/installurl
+
+            sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
+
+            run cat /etc/installurl
+
+            run sudo pkg_add libarchive gcc%11 python%3.11
+
+            run ls /usr/local/
+            run ls /usr/local/bin/
+            run ls /usr/local/libexec/
+
+
+  netbsd:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        netbsd-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: netbsd
+          version: ${{ matrix.netbsd-version }}
+          shell: bash
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            command -v cc
+            command -v clang
+            command -v ftp
+            command -v curl

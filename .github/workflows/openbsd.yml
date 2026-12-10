@@ -177,25 +177,30 @@ jobs:
                 "$@"
             }
 
-            id
+            run id
 
-            uname -r
+            run uname -r
 
-            cat /etc/installurl
+            run command -v cc
+            run command -v clang
+            run command -v ftp
+            run command -v curl
+
+            run cat /etc/installurl
 
             sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
 
-            cat /etc/installurl
+            run cat /etc/installurl
 
             #export PKG_PATH="http://ftp.eu.openbsd.org/pub/OpenBSD/%c/packages/%a/"
 
-            sudo pkg_add libarchive gcc%11 python%3.11
+            run sudo pkg_add libarchive gcc%11 python%3.11
 
-            ls /usr/local/
-            ls /usr/local/bin/
-            ls /usr/local/libexec/
+            run ls /usr/local/
+            run ls /usr/local/bin/
+            run ls /usr/local/libexec/
 
-            cc test.c
+            run cc test.c
 
             $PWD/a.out
 
