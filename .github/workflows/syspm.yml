@@ -183,6 +183,97 @@ jobs:
       - run: command -v xbps-install
 
 
+  midnightbsd:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['4.0.4']
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: midnightbsd
+          version: ${{ matrix.version }}
+          shell: bash
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v ftp   || true
+            run command -v curl  || true
+
+            run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run ls
+
+
+  dragonflybsd:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['6.4.0', '6.4.1', '6.4.2']
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - run: ls
+
+      - uses: vmactions/dragonflybsd-vm@v1
+        with:
+          release: "${{ matrix.version }}"
+          usesh: true
+          sync: rsync
+          copyback: true
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v ftp   || true
+            run command -v curl  || true
+
+            run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run ls
+
+
   freebsd:
 
     runs-on: ubuntu-latest
@@ -214,12 +305,16 @@ jobs:
 
             run uname -r
 
-            command -v cc
-            command -v gcc   || true
-            command -v clang || true
-            command -v fetch || true
-            command -v ftp   || true
-            command -v curl  || true
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v ftp   || true
+            run command -v curl  || true
+
+            run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run ls
 
   openbsd:
 
@@ -252,12 +347,12 @@ jobs:
 
             run uname -r
 
-            command -v cc
-            command -v gcc   || true
-            command -v clang || true
-            command -v fetch || true
-            command -v ftp   || true
-            command -v curl  || true
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v ftp   || true
+            run command -v curl  || true
 
             run cat /etc/installurl
 
@@ -303,9 +398,9 @@ jobs:
 
             run uname -r
 
-            command -v cc
-            command -v gcc   || true
-            command -v clang || true
-            command -v fetch || true
-            command -v ftp   || true
-            command -v curl  || true
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v fetch || true
+            run command -v ftp   || true
+            run command -v curl  || true
