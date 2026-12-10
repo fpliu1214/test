@@ -61,9 +61,11 @@ jobs:
 
             run uname -r
 
-            run gcc test.c
+            run cc test.c
 
             run ./a.out
 
+            command -v cc
+            command -v clang
+            command -v fetch
             command -v curl
-            command -v gcc
