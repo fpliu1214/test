@@ -36,12 +36,13 @@ jobs:
 
             run uname -r
 
-            run command -v curl
+            command -v cc
+            command -v clang
+            command -v fetch
+            command -v curl
 
             run pkg search cmake
             run sudo pkg install -y cmake
-
-            run sudo pkg install -y curl libnghttp2 gcc
 
             run ls /usr/local/
             run ls /usr/local/bin/

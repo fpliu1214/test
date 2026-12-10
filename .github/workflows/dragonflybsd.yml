@@ -24,39 +24,52 @@ jobs:
           sync: rsync
           copyback: true
           run: |
-            echo "GITHUB_WORKSPACE=$GITHUB_WORKSPACE"
             set -x
 
-            uname -s
-            uname -m
-            uname -r
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
 
-            cat /etc/os-release
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
 
-            id
-            pwd
+            run uname -s
+            run uname -m
+            run uname -r
 
-            ls /usr/bin
-            ls /usr/local
+            run cat /etc/os-release
+
+            run id
+            run pwd
+
+            command -v cc
+            command -v clang
+            command -v fetch
+            command -v curl
+
+            run ls /usr/bin
+            run ls /usr/local
+            run ls /usr/local/bin
+
+            run pkg update
+            run pkg install -y gcc11 go122
+
+            run ls /usr/bin
+            run ls /usr/local
             ls /usr/local/bin
+            run ls /usr/libexec/
+            run ls /usr/libexec/gcc80/
 
-            pkg update
-            pkg install -y gcc11 go122
+            run command -v gcc
+            run command -v g++
 
-            ls /usr/bin
-            ls /usr/local
-            ls /usr/local/bin
-            ls /usr/libexec/
-            ls /usr/libexec/gcc80/
+            run echo "$PATH"
 
-            command -v gcc
-            command -v g++
+            run find / -name curl
 
-            echo "$PATH"
-
-            find / -name curl
-
-      - run: ls
+      - run: run ls
 
 
   ppkg:
