@@ -17,7 +17,7 @@ jobs:
     container: alpine:${{ matrix.tag }}
 
     steps:
-      - run: locale
+      - run: locale || true
 
       - run: uname -s
       - run: uname -m
