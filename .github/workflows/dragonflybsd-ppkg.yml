@@ -12,6 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        variant: ['syspm', 'uppm']
         version: ['6.4.0', '6.4.1', '6.4.2']
 
     steps:
@@ -36,7 +37,7 @@ jobs:
                 "$@"
             }
 
-            run ./ppkg setup --syspm
+            run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
             run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 --static
             run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 .tar.xz
