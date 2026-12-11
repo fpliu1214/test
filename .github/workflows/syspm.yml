@@ -17,9 +17,14 @@ jobs:
     container: alpine:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v apk
+
+      - run: command -v pkg-config || true
 
 
   debian:
@@ -34,10 +39,15 @@ jobs:
     container: debian:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v apt-get
       - run: command -v apt
+
+      - run: command -v pkg-config || true
 
 
   ubuntu:
@@ -52,10 +62,15 @@ jobs:
     container: ubuntu:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v apt-get
       - run: command -v apt
+
+      - run: command -v pkg-config || true
 
 
   linuxmint:
@@ -70,10 +85,15 @@ jobs:
     container: linuxmintd/mint${{ matrix.tag }}-amd64
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v apt-get
       - run: command -v apt
+
+      - run: command -v pkg-config || true
 
 
   fedora:
@@ -88,9 +108,14 @@ jobs:
     container: fedora:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v dnf
+
+      - run: command -v pkg-config || true
 
 
   centos:
@@ -105,10 +130,15 @@ jobs:
     container: centos:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v yum
       - run: command -v dnf || true
+
+      - run: command -v pkg-config || true
 
 
   rockylinux:
@@ -123,9 +153,14 @@ jobs:
     container: rockylinux:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v dnf
+
+      - run: command -v pkg-config || true
 
 
   openeuler:
@@ -140,9 +175,14 @@ jobs:
     container: openeuler/openeuler:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v dnf
+
+      - run: command -v pkg-config || true
 
 
   archlinux:
@@ -152,9 +192,14 @@ jobs:
     container: archlinux
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v pacman
+
+      - run: command -v pkg-config || true
 
 
   manjaro:
@@ -164,9 +209,14 @@ jobs:
     container: manjarolinux/base
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v pacman
+
+      - run: command -v pkg-config || true
 
 
   gentoo:
@@ -176,9 +226,14 @@ jobs:
     container: madhacking/gentoo
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v emerge
+
+      - run: command -v pkg-config || true
 
 
   opensuse-leap:
@@ -193,9 +248,14 @@ jobs:
     container: opensuse/leap:${{ matrix.tag }}
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v zypper
+
+      - run: command -v pkg-config || true
 
 
   voidlinux:
@@ -205,9 +265,14 @@ jobs:
     container: voidlinux/voidlinux
 
     steps:
+      - run: locale
+
       - run: uname -s
       - run: uname -m
+
       - run: command -v xbps-install
+
+      - run: command -v pkg-config || true
 
 
   midnightbsd:
@@ -239,6 +304,8 @@ jobs:
 
             run id
 
+            run locale
+
             run uname -s
             run uname -m
             run uname -r
@@ -250,6 +317,7 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
             run command -v bsdtar || true
+            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -290,6 +358,8 @@ jobs:
 
             run id
 
+            run locale
+
             run uname -s
             run uname -m
             run uname -r
@@ -301,6 +371,7 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
             run command -v bsdtar || true
+            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -336,6 +407,8 @@ jobs:
 
             run id
 
+            run locale
+
             run uname -s
             run uname -m
             run uname -r
@@ -347,6 +420,7 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
             run command -v bsdtar || true
+            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -381,6 +455,8 @@ jobs:
 
             run id
 
+            run locale
+
             run uname -s
             run uname -m
             run uname -r
@@ -392,6 +468,7 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
             run command -v bsdtar || true
+            run command -v pkg-config || true
 
             run cat /etc/installurl
 
@@ -435,6 +512,8 @@ jobs:
 
             run id
 
+            run locale
+
             run uname -s
             run uname -m
             run uname -r
@@ -446,3 +525,4 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
             run command -v bsdtar || true
+            run command -v pkg-config || true
