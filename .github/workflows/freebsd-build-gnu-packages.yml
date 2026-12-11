@@ -11,6 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        variant: [1, 2, 3]
         freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
@@ -34,30 +35,35 @@ jobs:
 
             run uname -r
 
-            run sudo pkg install -y gcc gmake
+            case ${{ matrix.variant }} in
+              1)
+                run sudo pkg install -y gmake
 
-            run export LDFLAGS='--static'
-            run export ac_cv_func_random_r=no
+                run export LDFLAGS='--static'
+                run export ac_cv_func_random_r=no
 
-            run ./configure --program-prefix=g
-            run cat config.log
-            run gmake
+                run ./configure --program-prefix=g
+                run cat config.log
+                run gmake
 
-            run mv make ../gmake
+                run mv make ../gmake
 
-            run ../gmake clean
-            run ../gmake
+                run ../gmake clean
+                run ../gmake
 
-            run ../gmake clean
+                run ../gmake clean
+                ;;
+              2)
+                run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2025.07.22/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+                run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+                run rm      gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
 
-            run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2025.07.22/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
-            run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
-            run rm      gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+                run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
+                run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake clean
+                ;;
+              3)
+                run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+                run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
 
-            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
-            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake clean
-
-            run curl -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
-            run tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
-
-            run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
+                run gmake-4.4.1-freebsd-14.0-amd64.release/bin/gmake
+            esac
