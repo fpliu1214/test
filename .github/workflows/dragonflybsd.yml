@@ -56,17 +56,17 @@ jobs:
             run ls /usr/local
             run ls /usr/local/bin
 
-            run pkg update
-            run pkg install -y gcc11 go122
+            #run pkg update
+            #run pkg install -y gcc11 go122
 
-            run ls /usr/bin
-            run ls /usr/local
-            ls /usr/local/bin
-            run ls /usr/libexec/
-            run ls /usr/libexec/gcc80/
+            #run ls /usr/bin
+            #run ls /usr/local
+            #ls /usr/local/bin
+            #run ls /usr/libexec/
+            #run ls /usr/libexec/gcc80/
 
-            run command -v gcc
-            run command -v g++
+            run command -v gcc || true
+            run command -v g++ || true
 
             run curl --fail -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/bsdtar-3.7.2-dragonflybsd-6.4-x86_64.tar.xz
             run bsdtar xvf bsdtar-3.7.2-dragonflybsd-6.4-x86_64.tar.xz --strip-components=1
