@@ -46,6 +46,8 @@ jobs:
             run id
             run pwd
 
+            run locale
+
             command -v cc
             command -v fetch
             command -v curl
@@ -66,8 +68,11 @@ jobs:
             run command -v gcc
             run command -v g++
 
-            run echo "$PATH"
+            run curl --fail -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/bsdtar-3.7.2-dragonflybsd-6.4-x86_64.tar.xz
+            run bsdtar xvf bsdtar-3.7.2-dragonflybsd-6.4-x86_64.tar.xz --strip-components=1
 
-            run find / -name curl
+            run curl --faill -LO https://go.dev/dl/go1.27.4.dragonfly-amd64.tar.gz
+            run bin/bsdtar xvf go1.27.4.dragonfly-amd64.tar.gz --strip-components=1
+
 
       - run: run ls
