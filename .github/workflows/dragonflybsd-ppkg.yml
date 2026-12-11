@@ -19,6 +19,30 @@ jobs:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
       - run: chmod a+x ppkg
 
+      - run: |
+            cat > libxml2.yml <<EOF
+            summary: GNOME XML library
+            src-url: https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
+            src-sha: 98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821
+            license: MIT
+            dep-pkg: libiconv libz
+
+            dopatch: gsed -i '1a set -x' configure
+
+            install: |
+                configure \
+                    --with-legacy \
+                    --with-iconv="$libiconv_INSTALL_DIR" \
+                    --with-http \
+                    --with-zlib \
+                    --without-lzma \
+                    --without-python \
+                    --without-readline \
+                    --without-coverage \
+                    --without-debug \
+                    --enable-ipv6
+            EOF
+
       - uses: vmactions/dragonflybsd-vm@v1
         with:
           release: "${{ matrix.version }}"
@@ -39,10 +63,13 @@ jobs:
 
             run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
-            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 --static
-            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/uppm@0.15.4 .tar.xz
+
+            run mv libxml2.yml ~/.ppkg/repos.d/official-core/formula/
+
+            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/libxml2 --static
+            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/libxml2 .tar.xz
 
       - uses: actions/upload-artifact@v6
         with:
-          name: uppm---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
-          path: uppm-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          name: libxml2---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          path: libxml2-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
