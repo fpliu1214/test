@@ -61,6 +61,8 @@ jobs:
                 "$@"
             }
 
+            run locale
+
             run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
 
