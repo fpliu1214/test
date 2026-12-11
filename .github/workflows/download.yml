@@ -29,27 +29,30 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - run: curl -LO ${{ github.event.inputs.url }}
+      - run: curl --fail -LO ${{ github.event.inputs.url }}
+
+      - run: sha256sum *
 
       - id:  filename
-        run: printf 'FILENAME=%s\n' "$(basename '${{ github.event.inputs.url }}')" >> "$GITHUB_OUTPUT"
+        run: printf 'FILENAME=%s\n' "$(ls *)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.filename.outputs.FILENAME }}
           path: ${{ steps.filename.outputs.FILENAME }}
 
-      - if: github.event.inputs.publish == 'true'
-        name: publish
-        run: |
-          # to avaid: failed to run git: fatal: not a git repository (or any of the parent directories): .git
-          git -c init.defaultBranch=master init
-          git remote add origin ${{ github.repositoryUrl }}
+      # to avaid: failed to run git: fatal: not a git repository (or any of the parent directories): .git
+      - run: git -c init.defaultBranch=master init
+      - run: git remote add origin ${{ github.repositoryUrl }}
 
+      - id:  tagname
+        run: |
           if [ -n   '${{ github.event.inputs.tagname }}' ] ; then
             TAGNAME='${{ github.event.inputs.tagname }}'
           else
             TAGNAME='${{ steps.filename.outputs.FILENAME }}'
           fi
+          printf 'TAGNAME=%s\n' "$TAGNAME" >> "$GITHUB_OUTPUT"
 
-          gh release create "$TAGNAME" * --title "$TAGNAME" --notes "$TAGNAME"
+      - if: github.event.inputs.publish == 'true'
+        run: gh release create ${{ steps.tagname.outputs.TAGNAME }} * --title ${{ steps.tagname.outputs.TAGNAME }} --notes '${{ steps.tagname.outputs.TAGNAME }}'
