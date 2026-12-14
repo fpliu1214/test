@@ -20,6 +20,10 @@ jobs:
       - run: tar xf *.tar.xz --strip-components=1
       - run: rm *.tar.xz
 
+      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-11.1-amd64/releases/download/2026.12.09/gsed-4.10-netbsd-11.1-amd64.release.tar.xz
+      - run: tar xf *.tar.xz --strip-components=1
+      - run: rm *.tar.xz
+
       - run: curl --fail -LO https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
       - run: tar xf *.tar.xz --strip-components=1
 
@@ -51,6 +55,6 @@ jobs:
             run ls /usr/share/locale
             run ls /usr/pkg/share/locale
 
-            sed -i -e 's|=C|=en_US.UTF-8|' -e '/atleast-pkgconfig-version/i export -p' configure
+            bin/gsed -i -e 's|=C|=en_US.UTF-8|' -e '/atleast-pkgconfig-version/i export -p' configure
 
             run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
