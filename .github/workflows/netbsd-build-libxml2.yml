@@ -16,7 +16,7 @@ jobs:
         netbsd-version: ['11.1']
 
     steps:
-      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-11.1-amd64/releases/download/2026.12.09/pkg-config-0.29.2-netbsd-11.1-amd64.release.tar.xz 
+      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-11.1-amd64/releases/download/2026.12.09/pkg-config-0.29.2-netbsd-11.1-amd64.release.tar.xz
       - run: tar xf *.tar.xz --strip-components=1
       - run: rm *.tar.xz
 
@@ -37,6 +37,11 @@ jobs:
             }
 
             export PATH="$PWD/bin:$PATH"
+
+            run locale
+
+            export LANG=en_US.UTF-8
+            export LC_ALL=en_US.UTF-8
 
             run locale
 
