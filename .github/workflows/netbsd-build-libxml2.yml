@@ -51,6 +51,6 @@ jobs:
             run ls /usr/share/locale
             run ls /usr/pkg/share/locale
 
-            sed -i 's|=C|=en_US.UTF-8|' configure
+            sed -i -e 's|=C|=en_US.UTF-8|' -e '/atleast-pkgconfig-version/i export -p' configure
 
             run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
