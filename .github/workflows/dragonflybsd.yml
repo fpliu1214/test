@@ -88,5 +88,15 @@ jobs:
             run curl --fail -LO https://go.dev/dl/go1.27.4.dragonfly-amd64.tar.gz
             run bin/bsdtar xvf go1.27.4.dragonfly-amd64.tar.gz --strip-components=1
 
+            run curl --fail -L -o yq.src.tar.gz https://github.com/mikefarah/yq/archive/refs/tags/v4.53.3.tar.gz
+            run install -d yq.src
+            run bin/bsdtar xf yq.src.tar.gz -C yq.src --strip-components=1
+            run bin/go build -C yq.src -o ../bin/ -trimpath -ldflags '-s -w'
+
+            cat > test.yml <<EOF
+            version: 1.20
+            EOF
+
+            run bin/yq .version test.yml
 
       - run: ls
