@@ -94,4 +94,4 @@ jobs:
             run bin/bsdtar xvf go1.27.4.dragonfly-amd64.tar.gz --strip-components=1
 
 
-      - run: run ls
+      - run: ls
