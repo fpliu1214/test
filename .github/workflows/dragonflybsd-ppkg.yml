@@ -14,6 +14,7 @@ jobs:
       matrix:
         variant: ['syspm', 'uppm']
         version: ['6.4.0', '6.4.1', '6.4.2']
+        pkg: [libz, libxml2]
 
     steps:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
@@ -40,23 +41,21 @@ jobs:
             run locale
 
             export LANG=en_US.UTF-8
-            export LC_ALL=en_US.UTF-8
-            export LC_CTYPE=en_US.UTF-8
-            export LC_COLLATE=en_US.UTF-8
-            export LC_TIME=en_US.UTF-8
-            export LC_NUMERIC=en_US.UTF-8
-            export LC_MONETARY=en_US.UTF-8
-            export LC_MESSAGES=en_US.UTF-8
 
             run locale
 
             run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
+            run ./ppkg info ${{ matrix.pkg }}
+            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/${{ matrix.pkg }} --static
+            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/${{ matrix.pkg }} .tar.xz
 
-            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/libz --static
-            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/libz .tar.xz
+      - run: rm ppkg
+
+      - id:  filename
+        run: printf 'FILENAME=%s\n' "$(ls *)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v6
         with:
-          name: libz---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
-          path: libz-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          name: ${{ steps.filename.outputs.FILENAME }}
+          path: ${{ steps.filename.outputs.FILENAME }}
