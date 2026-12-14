@@ -73,14 +73,14 @@ jobs:
             run command -v gcc || true
             run command -v g++ || true
 
-            export LANG=C.UTF-8
-            export LC_ALL=C.UTF-8
-            export LC_CTYPE=C.UTF-8
-            export LC_COLLATE=C.UTF-8
-            export LC_TIME=C.UTF-8
-            export LC_NUMERIC=C.UTF-8
-            export LC_MONETARY=C.UTF-8
-            export LC_MESSAGES=C.UTF-8
+            export LANG=en_US.UTF-8
+            export LC_ALL=en_US.UTF-8
+            export LC_CTYPE=en_US.UTF-8
+            export LC_COLLATE=en_US.UTF-8
+            export LC_TIME=en_US.UTF-8
+            export LC_NUMERIC=en_US.UTF-8
+            export LC_MONETARY=en_US.UTF-8
+            export LC_MESSAGES=en_US.UTF-8
 
             run curl --fail -LO https://github.com/fpliu1214/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2026.12.11/ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz
             run bsdtar xvf ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
