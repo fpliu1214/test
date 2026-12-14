@@ -34,12 +34,26 @@ jobs:
           sync: rsync
           copyback: true
           run: |
-            set -ex
-            uname -s
-            uname -m
-            uname -r
-            cat /etc/os-release
-            id
-            cc test.c
-            ./a.out
-            cc -E test.c
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run uname -s
+            run uname -m
+            run uname -r
+
+            run cat /etc/os-release
+
+            run id
+
+            run cc -E test.c
+            run cc test.c
+
+            run ./a.out

@@ -48,9 +48,11 @@ jobs:
 
             run locale
 
-            command -v cc
-            command -v fetch
-            command -v curl
+            run find / -type d -name locale
+
+            run command -v cc
+            run command -v fetch
+            run command -v curl
 
             run ls /usr/bin
             run ls /usr/local
