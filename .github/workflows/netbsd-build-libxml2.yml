@@ -16,6 +16,10 @@ jobs:
         netbsd-version: ['11.1']
 
     steps:
+      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-11.1-amd64/releases/download/2026.12.09/pkg-config-0.29.2-netbsd-11.1-amd64.release.tar.xz 
+      - run: tar xf *.tar.xz --strip-components=1
+      - run: rm *.tar.xz
+
       - run: curl --fail -LO https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
       - run: tar xf *.tar.xz --strip-components=1
 
@@ -31,5 +35,9 @@ jobs:
               printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
               "$@"
             }
+
+            export PATH="$PWD/bin:$PATH"
+
+            run locale
 
             run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
