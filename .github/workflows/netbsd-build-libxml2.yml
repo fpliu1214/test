@@ -52,3 +52,6 @@ jobs:
             run ls /usr/pkg/share/locale
 
             run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
+
+            sed -i .bak 's|=C|=en_US.UTF-8|' configure
+
