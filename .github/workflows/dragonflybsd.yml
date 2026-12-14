@@ -103,4 +103,9 @@ jobs:
 
             run bin/yq .version test.yml
 
+            run curl --fail -LO https://github.com/leleliu008/ppkg-package-manually-build/releases/download/yq-4.53.3-dragonflybsd-6.4-x86_64.release.tar.xz/yq-4.53.3-dragonflybsd-6.4-x86_64.release.tar.xz
+            run bin/bsdtar xvf yq-4.53.3-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
+
+            run bin/yq .version test.yml
+
       - run: ls
