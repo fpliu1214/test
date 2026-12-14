@@ -484,6 +484,8 @@ jobs:
             run uname -m
             run uname -r
 
+            run freebsd-version
+
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
@@ -534,8 +536,6 @@ jobs:
             run uname -s
             run uname -m
             run uname -r
-
-            run freebsd-version
 
             run command -v cc
             run command -v gcc   || true
