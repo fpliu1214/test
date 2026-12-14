@@ -1,0 +1,35 @@
+name: build libxml2 on NetBSD
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  test1:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        #netbsd-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
+        netbsd-version: ['11.1']
+
+    steps:
+      - run: curl --fail -LO https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
+      - run: tar xf *.tar.xz --strip-components=1
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: netbsd
+          version: ${{ matrix.netbsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            run() {
+              printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
+              "$@"
+            }
+
+            run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
