@@ -53,10 +53,10 @@ jobs:
             run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
 
-            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/libjansson --static
-            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/libjansson .tar.xz
+            run ./ppkg install dragonflybsd-${{ matrix.version }}-x86_64/libz --static
+            run ./ppkg bundle  dragonflybsd-${{ matrix.version }}-x86_64/libz .tar.xz
 
       - uses: actions/upload-artifact@v6
         with:
-          name: libjansson---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
-          path: libjansson-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          name: libz---dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
+          path: libz-*-dragonflybsd-${{ matrix.version }}-x86_64.release.tar.xz
