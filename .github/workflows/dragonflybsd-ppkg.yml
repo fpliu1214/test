@@ -38,12 +38,6 @@ jobs:
                 "$@"
             }
 
-            run locale
-
-            export LANG=en_US.UTF-8
-
-            run locale
-
             run ./ppkg setup --${{ matrix.variant }}
             run ./ppkg update
             run ./ppkg info ${{ matrix.pkg }}

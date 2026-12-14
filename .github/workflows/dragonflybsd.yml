@@ -48,6 +48,10 @@ jobs:
 
             run locale
 
+            export LANG=en_US.UTF-8
+
+            run locale
+
             run find / -type d -name locale
 
             run ls /usr/share/locale
@@ -72,8 +76,6 @@ jobs:
 
             run command -v gcc || true
             run command -v g++ || true
-
-            export LANG=en_US.UTF-8
 
             run curl --fail -LO https://github.com/fpliu1214/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2026.12.11/ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz
             run bsdtar xvf ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
