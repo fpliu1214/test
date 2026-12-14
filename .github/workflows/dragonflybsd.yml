@@ -82,6 +82,10 @@ jobs:
             export LC_MONETARY=C.UTF-8
             export LC_MESSAGES=C.UTF-8
 
+            run curl --fail -LO https://github.com/fpliu1214/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2026.12.11/ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz
+            run bsdtar xvf ninja-1.13.2-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
+
+            run bin/ninja --version
 
             run curl --fail -LO https://github.com/fpliu1214/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2026.12.11/bsdtar-3.8.11-dragonflybsd-6.4-x86_64.release.tar.xz
             run bsdtar xvf bsdtar-3.8.11-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
