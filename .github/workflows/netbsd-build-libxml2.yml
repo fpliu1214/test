@@ -45,9 +45,9 @@ jobs:
 
             run locale
 
-            run find / -type d -name locale
+            run find / -type d -name locale || true
 
-            run ls /usr/share/locale || true
-            run ls /usr/local/share/locale || true
+            run ls /usr/share/locale
+            run ls /usr/pkg/share/locale
 
             run ./configure --with-legacy --with-http --without-zlib --without-lzma --without-iconv --without-python --without-readline --without-coverage --without-debug --enable-ipv6
