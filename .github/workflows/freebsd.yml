@@ -34,7 +34,11 @@ jobs:
 
             run id
 
+            run uname -s
+            run uname -m
             run uname -r
+
+            run freebsd-version
 
             run command -v cc
             run command -v gcc   || true

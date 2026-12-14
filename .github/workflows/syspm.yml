@@ -26,6 +26,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   debian:
 
@@ -48,6 +53,11 @@ jobs:
       - run: command -v apt
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   ubuntu:
@@ -72,6 +82,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   linuxmint:
 
@@ -95,6 +110,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   fedora:
 
@@ -116,6 +136,11 @@ jobs:
       - run: command -v dnf
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   centos:
@@ -140,6 +165,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   rockylinux:
 
@@ -161,6 +191,11 @@ jobs:
       - run: command -v dnf
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   openeuler:
@@ -184,6 +219,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   archlinux:
 
@@ -200,6 +240,11 @@ jobs:
       - run: command -v pacman
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   manjaro:
@@ -218,6 +263,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   gentoo:
 
@@ -234,6 +284,11 @@ jobs:
       - run: command -v emerge
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   opensuse-leap:
@@ -257,6 +312,11 @@ jobs:
 
       - run: command -v pkg-config || true
 
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
 
   voidlinux:
 
@@ -273,6 +333,11 @@ jobs:
       - run: command -v xbps-install
 
       - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
 
 
   midnightbsd:
@@ -316,6 +381,9 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v wget  || true
+            run command -v gzip  || true
+            run command -v xz    || true
             run command -v bsdtar || true
             run command -v pkg-config || true
 
@@ -370,6 +438,9 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v wget  || true
+            run command -v gzip  || true
+            run command -v xz    || true
             run command -v bsdtar || true
             run command -v pkg-config || true
 
@@ -419,6 +490,9 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v wget  || true
+            run command -v gzip  || true
+            run command -v xz    || true
             run command -v bsdtar || true
             run command -v pkg-config || true
 
@@ -461,12 +535,17 @@ jobs:
             run uname -m
             run uname -r
 
+            run freebsd-version
+
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v wget  || true
+            run command -v gzip  || true
+            run command -v xz    || true
             run command -v bsdtar || true
             run command -v pkg-config || true
 
@@ -524,5 +603,8 @@ jobs:
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
+            run command -v wget  || true
+            run command -v gzip  || true
+            run command -v xz    || true
             run command -v bsdtar || true
             run command -v pkg-config || true

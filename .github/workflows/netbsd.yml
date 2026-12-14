@@ -83,6 +83,10 @@ jobs:
 
             run id
 
+            run locale
+
+            run uname -s
+            run uname -m
             run uname -r
 
             run command -v cc
