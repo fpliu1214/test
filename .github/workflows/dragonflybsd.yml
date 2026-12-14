@@ -50,6 +50,9 @@ jobs:
 
             run find / -type d -name locale
 
+            run ls /usr/share/locale
+            run ls /usr/local/share/locale
+
             run command -v cc
             run command -v fetch
             run command -v curl
