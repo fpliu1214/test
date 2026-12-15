@@ -1,4 +1,4 @@
-name: ppkg on DragonFlyBSD
+name: DragonFlyBSD ppkg
 
 on:
   workflow_dispatch:
