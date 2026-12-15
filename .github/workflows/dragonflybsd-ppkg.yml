@@ -20,6 +20,8 @@ jobs:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
       - run: chmod a+x ppkg
 
+      - run: sed -i '1a set -e' ppkg
+
       - uses: vmactions/dragonflybsd-vm@v1
         with:
           release: "${{ matrix.version }}"
