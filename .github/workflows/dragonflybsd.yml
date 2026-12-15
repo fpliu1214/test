@@ -108,4 +108,9 @@ jobs:
 
             run bin/yq .version test.yml
 
-      - run: ls
+            rm *.tar.xz
+
+            run curl --fail -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2026.12.15/yq-4.53.3-dragonflybsd-6.4-x86_64.release.tar.xz
+            run bin/bsdtar xvf yq-4.53.3-dragonflybsd-6.4-x86_64.release.tar.xz --strip-components=1
+
+            run bin/yq .version test.yml
