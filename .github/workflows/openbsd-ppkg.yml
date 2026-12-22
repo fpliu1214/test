@@ -35,7 +35,7 @@ jobs:
                 "$@"
             }
 
-            run ./ppkg setup
+            run ./ppkg setup --syspm
             run ./ppkg update
 
             cat >> ~/.ppkg/repos.d/official-core/formula/${{ matrix.pkg }}.yml <<EOF
