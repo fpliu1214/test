@@ -40,7 +40,7 @@ jobs:
 
             cat >> ~/.ppkg/repos.d/official-core/formula/libidn2.yml <<EOF
             bsystem: autotools
-            dep-upp: libtool gettext
+            dep-upp: libtool gettext-tools
             EOF
 
             cat >> ~/.ppkg/repos.d/official-core/formula/libpsl.yml <<EOF
