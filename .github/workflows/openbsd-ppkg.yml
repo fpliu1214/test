@@ -12,7 +12,7 @@ jobs:
       matrix:
           #openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
         openbsd-version: ['7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
-        pkg: [libidn2]
+        pkg: [libpsl]
 
     steps:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
@@ -38,12 +38,16 @@ jobs:
             run ./ppkg setup
             run ./ppkg update
 
-            #cat >> ~/.ppkg/repos.d/official-core/formula/libidn2.yml <<EOF
-            #dotweak: run readelf -d lib/libpsl.so.*
-            #EOF
+            cat >> ~/.ppkg/repos.d/official-core/formula/${{ matrix.pkg }}.yml <<EOF
+            dotweak: run readelf -d lib/${{ matrix.pkg }}.so.*
+            EOF
 
             run ./ppkg info    ${{ matrix.pkg }}
             run ./ppkg install ${{ matrix.pkg }}
+
+            run readelf -d ~/.ppkg/installed/openbsd-${{ matrix.openbsd-version }}-amd64/libidn2/lib/libidn2.so
+            run readelf -d ~/.ppkg/installed/openbsd-${{ matrix.openbsd-version }}-amd64/libidn2/lib/libidn2.so.4.0
+
             run ./ppkg bundle  ${{ matrix.pkg }} .tar.xz
 
       - id:  filename
