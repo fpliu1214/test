@@ -38,7 +38,11 @@ jobs:
             run ./ppkg setup --syspm
             run ./ppkg update
 
-            cat >> ~/.ppkg/repos.d/official-core/formula/${{ matrix.pkg }}.yml <<EOF
+            cat >> ~/.ppkg/repos.d/official-core/formula/libidn2.yml <<EOF
+            bsystem: autotools
+            EOF
+
+            cat >> ~/.ppkg/repos.d/official-core/formula/libpsl.yml <<EOF
             dotweak: |
               run readelf -d ~/.ppkg/installed/openbsd-${{ matrix.openbsd-version }}-amd64/libidn2/lib/libidn2.so.*
               run readelf -d lib/${{ matrix.pkg }}.so.*
