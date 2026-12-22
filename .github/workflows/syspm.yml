@@ -768,6 +768,8 @@ jobs:
         netbsd-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
 
     steps:
+      - run: curl --fail -LO https://curl.se/ca/cacert.pem
+
       - uses: cross-platform-actions/action@master
         with:
           operating_system: netbsd
@@ -814,6 +816,8 @@ jobs:
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
+
+            run export SSL_CERT_FILE="$PWD/cacert.pem"
 
             run install -d perl/
             run curl -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
