@@ -24,10 +24,20 @@ jobs:
 
       - run: command -v apk
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -52,10 +62,20 @@ jobs:
       - run: command -v apt-get
       - run: command -v apt
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+ 
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -80,10 +100,20 @@ jobs:
       - run: command -v apt-get
       - run: command -v apt
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -108,10 +138,20 @@ jobs:
       - run: command -v apt-get
       - run: command -v apt
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -135,10 +175,20 @@ jobs:
 
       - run: command -v dnf
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -163,10 +213,20 @@ jobs:
       - run: command -v yum
       - run: command -v dnf || true
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -190,10 +250,20 @@ jobs:
 
       - run: command -v dnf
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -217,10 +287,20 @@ jobs:
 
       - run: command -v dnf
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -239,10 +319,20 @@ jobs:
 
       - run: command -v pacman
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -261,10 +351,20 @@ jobs:
 
       - run: command -v pacman
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -283,10 +383,20 @@ jobs:
 
       - run: command -v emerge
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -310,10 +420,20 @@ jobs:
 
       - run: command -v zypper
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -332,10 +452,20 @@ jobs:
 
       - run: command -v xbps-install
 
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
       - run: command -v pkg-config || true
 
       - run: command -v curl || true
       - run: command -v wget || true
+
       - run: command -v gzip || true
       - run: command -v xz   || true
 
@@ -378,14 +508,22 @@ jobs:
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
+
+            run command -v ar      || true
+            run command -v objdump || true
+            run command -v objcopy || true
+            run command -v readelf || true
+
+            run command -v pkg-config || true
+
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
             run command -v wget  || true
+
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
-            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -435,14 +573,22 @@ jobs:
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
+
+            run command -v ar      || true
+            run command -v objdump || true
+            run command -v objcopy || true
+            run command -v readelf || true
+
+            run command -v pkg-config || true
+
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
             run command -v wget  || true
+
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
-            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -489,14 +635,22 @@ jobs:
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
+
+            run command -v ar      || true
+            run command -v objdump || true
+            run command -v objcopy || true
+            run command -v readelf || true
+
+            run command -v pkg-config || true
+
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
             run command -v wget  || true
+
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
-            run command -v pkg-config || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
@@ -540,18 +694,26 @@ jobs:
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
+
+            run command -v ar      || true
+            run command -v objdump || true
+            run command -v objcopy || true
+            run command -v readelf || true
+
+            run command -v pkg-config || true
+
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
             run command -v wget  || true
+
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
-            run command -v pkg-config || true
 
             run cat /etc/installurl
 
-            sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
+            #sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
 
             run cat /etc/installurl
 
@@ -600,11 +762,19 @@ jobs:
             run command -v cc
             run command -v gcc   || true
             run command -v clang || true
+
+            run command -v ar      || true
+            run command -v objdump || true
+            run command -v objcopy || true
+            run command -v readelf || true
+
+            run command -v pkg-config || true
+
             run command -v fetch || true
             run command -v ftp   || true
             run command -v curl  || true
             run command -v wget  || true
+
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
-            run command -v pkg-config || true
