@@ -1,0 +1,52 @@
+name: OpenBSD ppkg
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+          #openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
+        openbsd-version: ['7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
+        pkg: [libidn2]
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: openbsd
+          version: ${{ matrix.openbsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run ./ppkg setup
+            run ./ppkg update
+
+            cat >> ~/.ppkg/repos.d/official-core/formula/libidn2.yml <<EOF
+            dotweak: run readelf -d lib/libpsl.so.*
+            EOF
+
+            run ./ppkg info    ${{ matrix.pkg }}
+            run ./ppkg install ${{ matrix.pkg }}
+            run ./ppkg bundle  ${{ matrix.pkg }} .tar.xz
+
+      - id:  filename
+        run: printf 'FILENAME=%s\n' "$(ls *.tar.xz)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.filename.outputs.FILENAME }}
+          path: ${{ steps.filename.outputs.FILENAME }}
