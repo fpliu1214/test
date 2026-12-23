@@ -206,7 +206,7 @@ jobs:
             if command -v xz ; then
               run install -d perl/
               run xz  -d perl-5.42.2-openbsd-7.2-amd64.tar.xz
-              run tar xf perl-5.42.2-openbsd-7.2-amd64.tar --no-same-owner -C perl/
+              run tar xf perl-5.42.2-openbsd-7.2-amd64.tar -C perl/
             fi
 
             ###########################################################
@@ -235,8 +235,9 @@ jobs:
               7.0)  PYTHON_EDITION='3.8'  ;;
             esac
 
-            #run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
-            run sudo pkg_add libarchive gcc%11 python
+            run sudo pkg_add python
+
+            run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
 
             run ls /usr/local/
             run ls /usr/local/bin/
