@@ -201,9 +201,13 @@ jobs:
 
             ###########################################################
 
-            run install -d perl/
             run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
-            run tar xf perl-5.42.2-openbsd-7.2-amd64.tar.xz -C perl/ --strip-components=1
+
+            if command -v xz ; then
+              run install -d perl/
+              run xz  -d perl-5.42.2-openbsd-7.2-amd64.tar.xz
+              run tar xf perl-5.42.2-openbsd-7.2-amd64.tar -C perl/ --strip-components=1
+            fi
 
             ###########################################################
 
