@@ -221,16 +221,14 @@ jobs:
 
             ###########################################################
 
-            run sudo pkg_add python 2> log.err.txt
+            run sudo pkg_add python > log.err.txt 2>&1
 
             run cat log.err.txt
 
-            if [ ! -s log.err.txt ] ; then
-              PYTHON_PKGNAME="$(cat log.err.txt | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
+            PYTHON_PKGNAME="$(cat log.err.txt | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
 
-              if [ -n "$PYTHON_PKGNAME" ] ; then
-                run sudo pkg_add "$PYTHON_PKGNAME"
-              fi
+            if [ -n "$PYTHON_PKGNAME" ] ; then
+              run sudo pkg_add "$PYTHON_PKGNAME"
             fi
 
             case  ${{ matrix.openbsd-version }} in
