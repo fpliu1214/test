@@ -235,10 +235,13 @@ jobs:
               7.0)  PYTHON_EDITION='3.8'  ;;
             esac
 
-            sudo pkg_add python 2>&1 | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r
+            PYTHON_PKGNAME="$(sudo pkg_add python 2>&1 | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
+
+            if [ -n "$PYTHON_PKGNAME" ] ; then
+            run sudo pkg_add "$PYTHON_PKGNAME"
+            fi
 
             run sudo pkg_add gcc
-            run sudo pkg_add python
 
             run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
 
