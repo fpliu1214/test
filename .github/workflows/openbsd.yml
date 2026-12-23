@@ -221,6 +221,18 @@ jobs:
 
             ###########################################################
 
+            run sudo pkg_add python 2> log.err.txt
+
+            run cat log.err.txt
+
+            if [ ! -s log.err.txt ] ; then
+              PYTHON_PKGNAME="$(cat log.err.txt | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
+
+              if [ -n "$PYTHON_PKGNAME" ] ; then
+                run sudo pkg_add "$PYTHON_PKGNAME"
+              fi
+            fi
+
             case  ${{ matrix.openbsd-version }} in
               8.0)  PYTHON_EDITION='3.14' ;;
               7.9)  PYTHON_EDITION='3.13' ;;
@@ -234,12 +246,6 @@ jobs:
               7.1)  PYTHON_EDITION='3.9'  ;;
               7.0)  PYTHON_EDITION='3.8'  ;;
             esac
-
-            PYTHON_PKGNAME="$(sudo pkg_add python 2>&1 | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
-
-            if [ -n "$PYTHON_PKGNAME" ] ; then
-            run sudo pkg_add "$PYTHON_PKGNAME"
-            fi
 
             run sudo pkg_add gcc
 
