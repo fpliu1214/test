@@ -187,19 +187,7 @@ jobs:
             run command -v ftp   || true
             run command -v curl  || true
 
-            run cat /etc/installurl
-
-            sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
-
-            run cat /etc/installurl
-
-            #export PKG_PATH="http://ftp.eu.openbsd.org/pub/OpenBSD/%c/packages/%a/"
-
-            run sudo pkg_add libarchive gcc%11 python%3.11
-
-            run ls /usr/local/
-            run ls /usr/local/bin/
-            run ls /usr/local/libexec/
+            ###########################################################
 
             run cc test.c
 
@@ -210,3 +198,41 @@ jobs:
             export PATH="$PWD:$PATH"
 
             a.out
+
+            ###########################################################
+
+            run install -d perl/
+            run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
+            run tar xf perl-5.42.2-openbsd-7.2-amd64.tar.xz -C perl/ --strip-components=1
+
+            ###########################################################
+
+            run cat /etc/installurl
+
+            #sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
+
+            run cat /etc/installurl
+
+            #export PKG_PATH="http://ftp.eu.openbsd.org/pub/OpenBSD/%c/packages/%a/"
+
+            ###########################################################
+
+            case  ${{ matrix.openbsd-version }} in
+              8.0)  PYTHON_EDITION='3.14' ;;
+              7.9)  PYTHON_EDITION='3.13' ;;
+              7.8)  PYTHON_EDITION='3.12' ;;
+              7.7)  PYTHON_EDITION='3.12' ;;
+              7.6)  PYTHON_EDITION='3.11' ;;
+              7.5)  PYTHON_EDITION='3.10' ;;
+              7.4)  PYTHON_EDITION='3.10' ;;
+              7.3)  PYTHON_EDITION='3.10' ;;
+              7.2)  PYTHON_EDITION='3.9'  ;;
+              7.1)  PYTHON_EDITION='3.9'  ;;
+              7.0)  PYTHON_EDITION='3.8'  ;;
+            esac
+
+            run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
+
+            run ls /usr/local/
+            run ls /usr/local/bin/
+            run ls /usr/local/libexec/
