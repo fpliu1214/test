@@ -207,8 +207,6 @@ jobs:
               run install -d perl/
               run xz  -d perl-5.42.2-openbsd-7.2-amd64.tar.xz
               run tar xf perl-5.42.2-openbsd-7.2-amd64.tar -C perl/
-
-              run perl/perl-*/bin/perl --version
             fi
 
             ###########################################################
