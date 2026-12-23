@@ -235,6 +235,8 @@ jobs:
               7.0)  PYTHON_EDITION='3.8'  ;;
             esac
 
+            sudo pkg_add python 2>&1 | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r
+
             run sudo pkg_add gcc
             run sudo pkg_add python
 
