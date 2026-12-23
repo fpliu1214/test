@@ -231,12 +231,54 @@ jobs:
               run sudo pkg_add "$PYTHON_PKGNAME"
             fi
 
-            run command -v python3
-            run python3 --version
+            run command -v python3 && run python3 --version
+
+            PYTHON3="$(run command -v python3 || run command -v python3.14 || run command -v python3.13 || run command -v python3.12 || run command -v python3.11 || run command -v python3.10 || run command -v python3.9)" && run "$PYTHON3" --version
 
             ###########################################################
 
-            run sudo pkg_add gcc automake autoconf
+            run rm log.txt
+
+            run sudo pkg_add gcc > log.txt 2>&1
+
+            cat log.txt
+
+            GCC_PKGNAME="$(cat log.txt | grep '^Ambiguous: gcc could be' | tr ' ' '\n' | grep '^gcc-' | sort -V -r | head -n 1)"
+
+            if [ -n "$GCC_PKGNAME" ] ; then
+              run sudo pkg_add "$GCC_PKGNAME"
+            fi
+
+            #run command -v gcc
+            #run gcc --version
+
+            ###########################################################
+
+            run rm log.txt
+
+            run sudo pkg_add automake > log.txt 2>&1
+
+            cat log.txt
+
+            AUTOMAKE_PKGNAME="$(cat log.txt | grep '^Ambiguous: automake could be' | tr ' ' '\n' | grep '^automake-' | sort -V -r | head -n 1)"
+
+            if [ -n "$AUTOMAKE_PKGNAME" ] ; then
+              run sudo pkg_add "$AUTOMAKE_PKGNAME"
+            fi
+
+            ###########################################################
+
+            run rm log.txt
+
+            run sudo pkg_add autoconf > log.txt 2>&1
+
+            cat log.txt
+
+            AUTOCONF_PKGNAME="$(cat log.txt | grep '^Ambiguous: autoconf could be' | tr ' ' '\n' | grep '^autoconf-' | sort -V -r | head -n 1)"
+
+            if [ -n "$AUTOCONF_PKGNAME" ] ; then
+              run sudo pkg_add "$AUTOCONF_PKGNAME"
+            fi
 
             ###########################################################
 
