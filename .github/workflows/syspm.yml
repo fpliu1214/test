@@ -892,5 +892,5 @@ jobs:
             run export SSL_CERT_FILE="$PWD/cacert.pem"
 
             run install -d perl/
-            run curl -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
+            run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
             run tar xf perl-5.42.2-openbsd-7.2-amd64.tar.xz -C perl/ --strip-components=1

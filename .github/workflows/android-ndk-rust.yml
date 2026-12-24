@@ -43,7 +43,7 @@ jobs:
           repository: rizsotto/Bear
           ref: 0ac9eb0e20f3a06f7e1e26b4cdddbab325aabb1d
 
-      - run: curl -L -o rustup-init.sh https://sh.rustup.rs
+      - run: curl --fail -L -o rustup-init.sh https://sh.rustup.rs
       - run: bash rustup-init.sh -y
 
       - run: rustup target add aarch64-linux-android

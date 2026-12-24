@@ -15,7 +15,7 @@ jobs:
         pkg: [libpsl]
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
       - run: chmod a+x ppkg
 
       - uses: cross-platform-actions/action@master

@@ -86,17 +86,17 @@ jobs:
             command -v git
             command -v bsdtar
 
-            curl -LO https://raw.githubusercontent.com/leleliu008/C-examples/refs/heads/master/library/libelf/src/check-if-has-dynamic-section.c
+            curl --fail -LO https://raw.githubusercontent.com/leleliu008/C-examples/refs/heads/master/library/libelf/src/check-if-has-dynamic-section.c
             gcc -flto -Os -std=gnu99 check-if-has-dynamic-section.c -lelf
             ./a.out a.out
 
-            #curl -LO https://raw.githubusercontent.com/leleliu008/test/master/print-needed.c
+            #curl --fail -LO https://raw.githubusercontent.com/leleliu008/test/master/print-needed.c
             #gcc -flto -Os -std=gnu99 print-needed.c
 
             unset GOOS
             unset GOARCH
 
-            curl -L -o yq.src.tar.gz https://github.com/mikefarah/yq/archive/refs/tags/v4.53.2.tar.gz
+            curl --fail -L -o yq.src.tar.gz https://github.com/mikefarah/yq/archive/refs/tags/v4.53.2.tar.gz
             install -d yq.src
             bsdtar xvf yq.src.tar.gz -C yq.src --strip-components=1
             go build -C yq.src -o ../bin/ -trimpath -ldflags '-s -w'
@@ -112,7 +112,7 @@ jobs:
         version: ['r151056', 'r151058']
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
       - uses: cross-platform-actions/action@master

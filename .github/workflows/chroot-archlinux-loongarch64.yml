@@ -19,10 +19,10 @@ jobs:
       - run: dpkg -L qemu-user-binfmt
       - run: ls /usr/bin/qemu-*
 
-      - run: curl -L -o bsdtar https://github.com/leleliu008/bsdtar.exe/releases/download/2025.06.26/bsdtar-3.7.7-linux-x86_64.release
+      - run: curl --fail -L -o bsdtar https://github.com/leleliu008/bsdtar.exe/releases/download/2025.06.26/bsdtar-3.7.7-linux-x86_64.release
       - run: chmod +x   bsdtar
 
-      - run: curl -LO https://mirrors.nju.edu.cn/loongarch/archlinux/iso/latest/archlinux-bootstrap-loong64.tar.zst
+      - run: curl --fail -LO https://mirrors.nju.edu.cn/loongarch/archlinux/iso/latest/archlinux-bootstrap-loong64.tar.zst
       - run: install -d rootfs
       - run: ./bsdtar xvf archlinux-bootstrap-loong64.tar.zst -C rootfs --strip-components=1
 
@@ -47,7 +47,7 @@ jobs:
           pacman -Syy --noconfirm --disable-sandbox
           pacman -S   --noconfirm gcc base-devel
 
-          curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+          curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
           chmod a+x ppkg
 
           export GITHUB_ACTIONS=true

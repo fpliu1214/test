@@ -16,7 +16,7 @@ jobs:
         pkg: ['bat', 'd2', 'glow', 'doxygen']
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
       - run: sed -i 's|RUSTFLAGS="-Clinker=|RUSTFLAGS="-Ctarget-feature=+crt-static -Clinker=|' ppkg
@@ -44,7 +44,7 @@ jobs:
         pkg: ['bat', 'd2', 'glow', 'doxygen']
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
       - run: ./ppkg setup
@@ -71,7 +71,7 @@ jobs:
         pkg: ['bat', 'd2', 'glow', 'doxygen']
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
       - run: ./ppkg setup

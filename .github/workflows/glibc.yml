@@ -20,14 +20,14 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/test/refs/heads/master/relocate.sh
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/test/refs/heads/master/relocate.sh
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/bsdtar-3.7.2-linux-x86_64
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/xxd-9.1.0200-linux-x86_64
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/gsed-4.9-linux-x86_64
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/patchelf-0.18.0-linux-x86_64
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/bsdtar-3.7.2-linux-x86_64
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/xxd-9.1.0200-linux-x86_64
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/gsed-4.9-linux-x86_64
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/patchelf-0.18.0-linux-x86_64
 
       - run: ln -s bsdtar-3.7.2-linux-x86_64    bsdtar
       - run: ln -s xxd-9.1.0200-linux-x86_64    xxd
@@ -41,7 +41,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/glibc-2.40-linux-glibc-x86_64.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/glibc-2.40-linux-glibc-x86_64.tar.xz
       - run: install -d glibc
       - run: ./bsdtar xf glibc-2.40-linux-glibc-x86_64.tar.xz -C glibc --strip-components=1
 
@@ -61,7 +61,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/mold-2.34.1-linux-glibc-x86_64.release.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/mold-2.34.1-linux-glibc-x86_64.release.tar.xz
       - run: install -d mold
       - run: ./bsdtar xf mold-2.34.1-linux-glibc-x86_64.release.tar.xz -C mold --strip-components=1
 
@@ -71,7 +71,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/binutils-2.43.1-linux-glibc-x86_64.release.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/binutils-2.43.1-linux-glibc-x86_64.release.tar.xz
       - run: install -d binutils
       - run: ./bsdtar xf binutils-2.43.1-linux-glibc-x86_64.release.tar.xz -C binutils --strip-components=1
 
@@ -85,7 +85,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/appstream-1.0.3-linux-glibc-x86_64.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/appstream-1.0.3-linux-glibc-x86_64.tar.xz
       - run: install -d appstream
       - run: ./bsdtar xf appstream-1.0.3-linux-glibc-x86_64.tar.xz -C appstream --strip-components=1
 
@@ -95,7 +95,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/tcc-0.9.27-linux-glibc-x86_64.release.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/tcc-0.9.27-linux-glibc-x86_64.release.tar.xz
       - run: install -d tcc
       - run: ./bsdtar xf tcc-*.tar.xz -C tcc --strip-components=1
 
@@ -105,7 +105,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs/x86-64--glibc--stable-2024.05-1.tar.xz
+      - run: curl --fail -LO https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs/x86-64--glibc--stable-2024.05-1.tar.xz
       - run: install -d toolchain
       - run: ./bsdtar xf x86-64--glibc--stable-2024.05-1.tar.xz -C toolchain --strip-components=1
       - run: ls toolchain/bin/
@@ -208,7 +208,7 @@ jobs:
 
       ###############################################################################
 
-      - run: curl -LO https://github.com/leleliu008/test/releases/download/2023.10.08/gcc-13.3.0-linux-glibc-x86_64.release.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/test/releases/download/2023.10.08/gcc-13.3.0-linux-glibc-x86_64.release.tar.xz
       - run: install -d gcc
       - run: ./bsdtar xf gcc-*.tar.xz -C gcc --strip-components=1
 

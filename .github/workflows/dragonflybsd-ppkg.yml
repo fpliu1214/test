@@ -17,7 +17,7 @@ jobs:
         pkg: [libz, libxml2]
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/refs/heads/master/ppkg
       - run: chmod a+x ppkg
 
       - run: sed -i '1a set -e' ppkg

@@ -26,7 +26,7 @@ jobs:
 
       - run: ln -s /usr/lib/libncursesw.so.6 /usr/lib/libtinfow.so.6
 
-      - run: curl -LO https://github.com/simplex-chat/simplex-chat/archive/refs/tags/v${{ matrix.version }}.tar.gz
+      - run: curl --fail -LO https://github.com/simplex-chat/simplex-chat/archive/refs/tags/v${{ matrix.version }}.tar.gz
       - run: tar vxf *.tar.gz --strip-components=1
 
       - run: curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
