@@ -465,7 +465,7 @@ jobs:
   voidlinux:
 
     runs-on: ubuntu-latest
-    
+
     container: voidlinux/voidlinux
 
     steps:
@@ -490,6 +490,78 @@ jobs:
       - run: command -v curl || true
       - run: command -v wget || true
 
+      - run: command -v  tar || true
+      - run: command -v gtar || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
+
+  macos-arm64:
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [15, 26]
+
+    runs-on: macos-${{ matrix.version }}
+
+    steps:
+      - run: locale
+
+      - run: uname -s
+      - run: uname -m
+
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
+      - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+
+      - run: command -v bsdtar || true
+      - run: command -v  tar || true
+      - run: command -v gtar || true
+      - run: command -v gzip || true
+      - run: command -v xz   || true
+
+
+  macos-x86_64:
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [15, 26]
+
+    runs-on: macos-${{ matrix.version }}-intel
+
+    steps:
+      - run: locale
+
+      - run: uname -s
+      - run: uname -m
+
+      - run: command -v cc || true
+      - run: command -v gcc || true
+      - run: command -v clang || true
+
+      - run: command -v ar      || true
+      - run: command -v objdump || true
+      - run: command -v objcopy || true
+      - run: command -v readelf || true
+
+      - run: command -v pkg-config || true
+
+      - run: command -v curl || true
+      - run: command -v wget || true
+
+      - run: command -v bsdtar || true
       - run: command -v  tar || true
       - run: command -v gtar || true
       - run: command -v gzip || true

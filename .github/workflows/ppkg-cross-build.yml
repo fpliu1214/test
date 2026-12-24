@@ -19,6 +19,8 @@ jobs:
       - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
+      - run: sed -i 's|RUSTFLAGS="-Clinker=|RUSTFLAGS="-Ctarget-feature=+crt-static -Clinker=|' ppkg
+
       - run: ./ppkg setup
       - run: ./ppkg update
       - run: ./ppkg install freebsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} --static -x-cc -x-ld
