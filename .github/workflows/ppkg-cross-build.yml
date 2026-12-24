@@ -19,18 +19,20 @@ jobs:
       - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
-      - run: sed -i 's|RUSTFLAGS="-Clinker=|RUSTFLAGS="-Ctarget-feature=+crt-static -Clinker=|' ppkg
+        #- run: sed -i 's|RUSTFLAGS="-Clinker=|RUSTFLAGS="-Ctarget-feature=+crt-static -Clinker=|' ppkg
 
       - run: ./ppkg setup
       - run: ./ppkg update
       - run: ./ppkg install freebsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} --static -x-cc -x-ld
       - run: ./ppkg bundle  freebsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} .tar.xz
 
+      - id:  filename
+        run: printf 'FILENAME=%s\n' "$(ls *.tar.xz)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.pkg }}---freebsd-${{ matrix.version }}-amd64-release.tar.xz
-          path: ${{ matrix.pkg }}-*-freebsd-${{ matrix.version }}-amd64.release.tar.xz
-
+          name: ${{ steps.filename.outputs.FILENAME }}
+          path: ${{ steps.filename.outputs.FILENAME }}
 
 
   openbsd:
@@ -53,11 +55,13 @@ jobs:
       - run: ./ppkg install openbsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} --static -x-cc -x-ld
       - run: ./ppkg bundle  openbsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} .tar.xz
 
+      - id:  filename
+        run: printf 'FILENAME=%s\n' "$(ls *.tar.xz)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.pkg }}---openbsd-${{ matrix.version }}-amd64-release.tar.xz
-          path: ${{ matrix.pkg }}-*-openbsd-${{ matrix.version }}-amd64.release.tar.xz
-
+          name: ${{ steps.filename.outputs.FILENAME }}
+          path: ${{ steps.filename.outputs.FILENAME }}
 
 
   netbsd:
@@ -80,7 +84,10 @@ jobs:
       - run: ./ppkg install netbsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} --static -x-cc -x-ld
       - run: ./ppkg bundle  netbsd-${{ matrix.version }}-amd64/${{ matrix.pkg }} .tar.xz
 
+      - id:  filename
+        run: printf 'FILENAME=%s\n' "$(ls *.tar.xz)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.pkg }}---netbsd-${{ matrix.version }}-amd64-release.tar.xz
-          path: ${{ matrix.pkg }}-*-netbsd-${{ matrix.version }}-amd64.release.tar.xz
+          name: ${{ steps.filename.outputs.FILENAME }}
+          path: ${{ steps.filename.outputs.FILENAME }}
