@@ -356,7 +356,7 @@ jobs:
 
             printf("devN=%d\n", devN);
 
-            if (val != (uint64_t)(dev_t)val)
+            if (val == (uint64_t)(dev_t)val) {
               puts("==");
             } else {
               puts("!=");
@@ -383,6 +383,8 @@ jobs:
             }
 
             run cat test.c
+
+            run cc -E test.c
 
             run cc test.c
 
