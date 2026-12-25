@@ -4,7 +4,152 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+
+  test1:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
+
+    steps:
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: openbsd
+          version: ${{ matrix.openbsd-version }}
+          shell: sh
+          run: |
+            set -e
+
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
+
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run command -v cc
+            run command -v gcc   || true
+            run command -v clang || true
+            run command -v ftp   || true
+            run command -v curl  || true
+
+            ###########################################################
+
+            run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
+
+            if command -v xz ; then
+              run install -d perl/
+              run xz  -d perl-5.42.2-openbsd-7.2-amd64.tar.xz
+              run tar xf perl-5.42.2-openbsd-7.2-amd64.tar -C perl/
+            fi
+
+            ###########################################################
+
+            run cat /etc/installurl
+
+            #sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
+
+            #run cat /etc/installurl
+
+            #export PKG_PATH="http://ftp.eu.openbsd.org/pub/OpenBSD/%c/packages/%a/"
+
+            ###########################################################
+
+            run sudo pkg_add python > log.txt 2>&1
+
+            cat log.txt
+
+            PYTHON_PKGNAME="$(cat log.txt | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
+
+            if [ -n "$PYTHON_PKGNAME" ] ; then
+              run sudo pkg_add "$PYTHON_PKGNAME"
+            fi
+
+            run command -v python3 && run python3 --version
+
+            PYTHON3="$(run command -v python3 || run command -v python3.14 || run command -v python3.13 || run command -v python3.12 || run command -v python3.11 || run command -v python3.10 || run command -v python3.9)" && run "$PYTHON3" --version
+
+            ###########################################################
+
+            run rm log.txt
+
+            run sudo pkg_add gcc > log.txt 2>&1
+
+            cat log.txt
+
+            GCC_PKGNAME="$(cat log.txt | grep '^Ambiguous: gcc could be' | tr ' ' '\n' | grep '^gcc-' | sort -V -r | head -n 1)"
+
+            if [ -n "$GCC_PKGNAME" ] ; then
+              run sudo pkg_add "$GCC_PKGNAME"
+            fi
+
+            #run command -v gcc
+            #run gcc --version
+
+            ###########################################################
+
+            run rm log.txt
+
+            run sudo pkg_add automake > log.txt 2>&1
+
+            cat log.txt
+
+            AUTOMAKE_PKGNAME="$(cat log.txt | grep '^Ambiguous: automake could be' | tr ' ' '\n' | grep '^automake-' | sort -V -r | head -n 1)"
+
+            if [ -n "$AUTOMAKE_PKGNAME" ] ; then
+              run sudo pkg_add "$AUTOMAKE_PKGNAME"
+            fi
+
+            ###########################################################
+
+            run rm log.txt
+
+            run sudo pkg_add autoconf > log.txt 2>&1
+
+            cat log.txt
+
+            AUTOCONF_PKGNAME="$(cat log.txt | grep '^Ambiguous: autoconf could be' | tr ' ' '\n' | grep '^autoconf-' | sort -V -r | head -n 1)"
+
+            if [ -n "$AUTOCONF_PKGNAME" ] ; then
+              run sudo pkg_add "$AUTOCONF_PKGNAME"
+            fi
+
+            ###########################################################
+
+            exit
+
+            case  ${{ matrix.openbsd-version }} in
+              8.0)  PYTHON_EDITION='3.14' ;;
+              7.9)  PYTHON_EDITION='3.13' ;;
+              7.8)  PYTHON_EDITION='3.12' ;;
+              7.7)  PYTHON_EDITION='3.12' ;;
+              7.6)  PYTHON_EDITION='3.11' ;;
+              7.5)  PYTHON_EDITION='3.10' ;;
+              7.4)  PYTHON_EDITION='3.10' ;;
+              7.3)  PYTHON_EDITION='3.10' ;;
+              7.2)  PYTHON_EDITION='3.9'  ;;
+              7.1)  PYTHON_EDITION='3.9'  ;;
+              7.0)  PYTHON_EDITION='3.8'  ;;
+            esac
+
+            run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
+
+            run ls /usr/local/
+            run ls /usr/local/bin/
+            run ls /usr/local/libexec/
+
+
+  test2:
+
     runs-on: ubuntu-latest
 
     strategy:
@@ -177,129 +322,68 @@ jobs:
                 "$@"
             }
 
-            run id
-
-            run uname -r
-
-            run command -v cc
-            run command -v gcc   || true
-            run command -v clang || true
-            run command -v ftp   || true
-            run command -v curl  || true
-
-            ###########################################################
-
             run cc test.c
 
-            $PWD/a.out
+            run $PWD/a.out
 
-            ./a.out
+            run ./a.out
 
             export PATH="$PWD:$PATH"
 
-            a.out
+            run a.out
 
-            ###########################################################
 
-            run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
+  test3:
 
-            if command -v xz ; then
-              run install -d perl/
-              run xz  -d perl-5.42.2-openbsd-7.2-amd64.tar.xz
-              run tar xf perl-5.42.2-openbsd-7.2-amd64.tar -C perl/
-            fi
+    runs-on: ubuntu-latest
 
-            ###########################################################
+    strategy:
+      fail-fast: false
+      matrix:
+        openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
 
-            run cat /etc/installurl
+    steps:
+      - run: |
+          cat > test.c <<EOF
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <sys/types.h>
 
-            #sudo sh -c 'echo "http://ftp.eu.openbsd.org/pub/OpenBSD" > /etc/installurl'
+          int main() {
+            uint64_t val = 0xFFFFFFFFFFFFFFFF;
 
-            #run cat /etc/installurl
+            dev_t devN = (dev_t)val;
 
-            #export PKG_PATH="http://ftp.eu.openbsd.org/pub/OpenBSD/%c/packages/%a/"
+            printf("devN=%d\n", devN);
 
-            ###########################################################
+            if (val != (uint64_t)(dev_t)val)
+              puts("==");
+            } else {
+              puts("!=");
+            }
+            return 0;
+          }
+          EOF
 
-            run sudo pkg_add python > log.txt 2>&1
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: openbsd
+          version: ${{ matrix.openbsd-version }}
+          shell: sh
+          run: |
+            set -e
 
-            cat log.txt
+            COLOR_GREEN='\033[0;32m'
+            COLOR_PURPLE='\033[0;35m'
+            COLOR_OFF='\033[0m'
 
-            PYTHON_PKGNAME="$(cat log.txt | grep '^Ambiguous: python could be' | tr ' ' '\n' | grep '^python-3\.' | sort -V -r | head -n 1)"
+            run() {
+                printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}" >&2
+                "$@"
+            }
 
-            if [ -n "$PYTHON_PKGNAME" ] ; then
-              run sudo pkg_add "$PYTHON_PKGNAME"
-            fi
+            run cat test.c
 
-            run command -v python3 && run python3 --version
+            run cc test.c
 
-            PYTHON3="$(run command -v python3 || run command -v python3.14 || run command -v python3.13 || run command -v python3.12 || run command -v python3.11 || run command -v python3.10 || run command -v python3.9)" && run "$PYTHON3" --version
-
-            ###########################################################
-
-            run rm log.txt
-
-            run sudo pkg_add gcc > log.txt 2>&1
-
-            cat log.txt
-
-            GCC_PKGNAME="$(cat log.txt | grep '^Ambiguous: gcc could be' | tr ' ' '\n' | grep '^gcc-' | sort -V -r | head -n 1)"
-
-            if [ -n "$GCC_PKGNAME" ] ; then
-              run sudo pkg_add "$GCC_PKGNAME"
-            fi
-
-            #run command -v gcc
-            #run gcc --version
-
-            ###########################################################
-
-            run rm log.txt
-
-            run sudo pkg_add automake > log.txt 2>&1
-
-            cat log.txt
-
-            AUTOMAKE_PKGNAME="$(cat log.txt | grep '^Ambiguous: automake could be' | tr ' ' '\n' | grep '^automake-' | sort -V -r | head -n 1)"
-
-            if [ -n "$AUTOMAKE_PKGNAME" ] ; then
-              run sudo pkg_add "$AUTOMAKE_PKGNAME"
-            fi
-
-            ###########################################################
-
-            run rm log.txt
-
-            run sudo pkg_add autoconf > log.txt 2>&1
-
-            cat log.txt
-
-            AUTOCONF_PKGNAME="$(cat log.txt | grep '^Ambiguous: autoconf could be' | tr ' ' '\n' | grep '^autoconf-' | sort -V -r | head -n 1)"
-
-            if [ -n "$AUTOCONF_PKGNAME" ] ; then
-              run sudo pkg_add "$AUTOCONF_PKGNAME"
-            fi
-
-            ###########################################################
-
-            exit
-
-            case  ${{ matrix.openbsd-version }} in
-              8.0)  PYTHON_EDITION='3.14' ;;
-              7.9)  PYTHON_EDITION='3.13' ;;
-              7.8)  PYTHON_EDITION='3.12' ;;
-              7.7)  PYTHON_EDITION='3.12' ;;
-              7.6)  PYTHON_EDITION='3.11' ;;
-              7.5)  PYTHON_EDITION='3.10' ;;
-              7.4)  PYTHON_EDITION='3.10' ;;
-              7.3)  PYTHON_EDITION='3.10' ;;
-              7.2)  PYTHON_EDITION='3.9'  ;;
-              7.1)  PYTHON_EDITION='3.9'  ;;
-              7.0)  PYTHON_EDITION='3.8'  ;;
-            esac
-
-            run sudo pkg_add libarchive gcc%11 python%$PYTHON_EDITION
-
-            run ls /usr/local/
-            run ls /usr/local/bin/
-            run ls /usr/local/libexec/
+            run ./a.out
