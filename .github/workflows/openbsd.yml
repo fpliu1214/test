@@ -350,16 +350,18 @@ jobs:
           #include <sys/types.h>
 
           int main() {
-            uint64_t val = 0xFFFFFFFFFFFFFFFF;
+            for (uint64_t i = 0; i < 100; i++) {
+              uint64_t val = 0xFFFFFFFFFFFFFFFF - i;
 
-            dev_t devN = (dev_t)val;
+              dev_t devN = (dev_t)val;
 
-            printf("devN=%d\n", devN);
+              printf("devN=%d\n", devN);
 
-            if (val == (uint64_t)(dev_t)val) {
-              puts("==");
-            } else {
-              puts("!=");
+              if (val == (uint64_t)(dev_t)val) {
+                puts("==");
+              } else {
+                puts("!=");
+              }
             }
             return 0;
           }
