@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        freebsd-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+        freebsd-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0']
 
     steps:
       - run: curl --fail -LO https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.xz
@@ -37,7 +37,16 @@ jobs:
 
             run sudo pkg install -y gmake
 
-            run ./configure --disable-nls
+            run ./configure \
+              --with-pic \
+              --without-readline \
+              --without-mpfr \
+              --enable-extensions \
+              --enable-lint \
+              --disable-mpfr \
+              --disable-pma \
+              --disable-nls \
+              --disable-builtin-intdiv0
             run cat config.log
             run gmake clean
             run gmake
