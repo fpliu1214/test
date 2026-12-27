@@ -46,9 +46,11 @@ jobs:
               --disable-mpfr \
               --disable-pma \
               --disable-nls \
-              --disable-builtin-intdiv0
+              --disable-builtin-intdiv0 LDFLAGS=-static
             run cat config.log
             run gmake clean
             run gmake
+
+            run readelf -d gawk
 
             printf '1.2.3\n' | ./gawk -F- '{print $NF}'
