@@ -96,7 +96,12 @@ jobs:
       - run: tar xf *.tar.gz --strip-components=1
 
       - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
-      - run: tar xvf gmake-4.4.1-freebsd-14.0-amd64.release.tar.xz
+      - run: tar xf *.tar.xz
+      - run: rm *.tar.xz
+
+      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-freebsd-14.0-amd64/releases/download/2026.11.30/gawk-5.4.0-freebsd-14.0-amd64.release.tar.xz
+      - run: tar xf *.tar.xz
+      - run: rm *.tar.xz
 
       - uses: cross-platform-actions/action@master
         with:
@@ -114,6 +119,8 @@ jobs:
             run id
 
             run uname -r
+
+            export PATH="$PWD/gawk-5.4.0-freebsd-14.0-amd64.release/bin:$PATH"
 
             run ./configure
             run cat config.log
