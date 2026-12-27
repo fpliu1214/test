@@ -38,11 +38,11 @@ jobs:
             run sudo pkg install -y gmake
 
             run ./configure \
-              --with-pic \
               --without-readline \
               --without-mpfr \
               --disable-extensions \
-              --enable-lint \
+              --enable-O3 \
+              --disable-lint \
               --disable-mpfr \
               --disable-pma \
               --disable-nls \
