@@ -1,0 +1,45 @@
+name: build gawk with gmake on FreeBSD
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  test1:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        freebsd-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+
+    steps:
+      - run: curl --fail -LO https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.xz
+      - run: tar xf *.tar.xz --strip-components=1
+
+      - uses: cross-platform-actions/action@master
+        with:
+          operating_system: freebsd
+          version: ${{ matrix.freebsd-version }}
+          shell: sh
+          run: |
+            set -ex
+
+            run() {
+              printf '%b\n' "\033[0;35m==>\033[0m \033[0;32m$*\033[0m"
+              "$@"
+            }
+
+            run id
+
+            run uname -r
+
+            run sudo pkg install -y gmake
+
+            run ./configure --disable-nls
+            run cat config.log
+            run gmake clean
+            run gmake
+
+            printf '1.2.3\n' | ./gawk -F- '{print $NF}'
