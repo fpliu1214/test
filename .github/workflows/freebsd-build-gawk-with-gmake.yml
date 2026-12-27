@@ -40,13 +40,13 @@ jobs:
             run ./configure \
               --without-readline \
               --without-mpfr \
-              --disable-extensions \
               --enable-O3 \
               --disable-lint \
               --disable-mpfr \
               --disable-pma \
               --disable-nls \
-              --disable-builtin-intdiv0 LDFLAGS=-static
+              --disable-extensions \
+              --disable-builtin-intdiv0 --enable-static --disable-shared LDFLAGS=-static
             run cat config.log
             run gmake clean
             run gmake
