@@ -41,7 +41,7 @@ jobs:
               --with-pic \
               --without-readline \
               --without-mpfr \
-              --enable-extensions \
+              --disable-extensions \
               --enable-lint \
               --disable-mpfr \
               --disable-pma \
