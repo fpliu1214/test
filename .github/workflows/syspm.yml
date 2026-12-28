@@ -45,6 +45,7 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
 
   debian:
 
@@ -86,6 +87,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   ubuntu:
@@ -129,6 +132,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   linuxmint:
 
@@ -171,6 +176,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   fedora:
 
@@ -211,6 +218,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   centos:
@@ -254,6 +263,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   rockylinux:
 
@@ -294,6 +305,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   openeuler:
@@ -336,6 +349,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   archlinux:
 
@@ -371,6 +386,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   manjaro:
@@ -408,6 +425,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   gentoo:
 
@@ -443,6 +462,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   opensuse-leap:
@@ -485,6 +506,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   voidlinux:
 
@@ -520,6 +543,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   macos-arm64:
@@ -559,6 +584,8 @@ jobs:
       - run: command -v gzip || true
       - run: command -v xz   || true
 
+      - run: command -v sha256sum || true
+
 
   macos-x86_64:
 
@@ -596,6 +623,8 @@ jobs:
       - run: command -v gtar || true
       - run: command -v gzip || true
       - run: command -v xz   || true
+
+      - run: command -v sha256sum || true
 
 
   midnightbsd:
@@ -656,7 +685,11 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
+            run command -v sha256sum || true
+
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run sha256sum cacert.pem
 
             run ls
 
@@ -724,7 +757,11 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
+            run command -v sha256sum || true
+
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run sha256sum cacert.pem
 
             run ls
 
@@ -789,7 +826,11 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
+            run command -v sha256sum || true
+
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
+
+            run sha256sum cacert.pem
 
             run ls
 
@@ -850,6 +891,10 @@ jobs:
             run command -v gzip  || true
             run command -v xz    || true
             run command -v bsdtar || true
+
+            run command -v sha256sum || true
+
+            run sha256sum /etc/installurl
 
             run cat /etc/installurl
 
@@ -924,8 +969,12 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
+            run command -v sha256sum || true
+
             run export SSL_CERT_FILE="$PWD/cacert.pem"
 
             run install -d perl/
             run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
             run tar xf perl-5.42.2-openbsd-7.2-amd64.tar.xz -C perl/ --strip-components=1
+
+            run sha256sum *.tar.xz
