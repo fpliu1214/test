@@ -757,11 +757,12 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
-            run command -v sha256sum || true
+            run command -v  sha256sum || true
+            run command -v gsha256sum || true
 
             run fetch -o cacert.pem https://curl.se/ca/cacert.pem
 
-            run sha256sum cacert.pem
+            #run sha256sum cacert.pem
 
             run ls
 
@@ -773,7 +774,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        freebsd-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+        freebsd-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
       - uses: cross-platform-actions/action@master
@@ -892,9 +893,10 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
-            run command -v sha256sum || true
+            run command -v  sha256sum || true
+            run command -v gsha256sum || true
 
-            run sha256sum /etc/installurl
+            #run sha256sum /etc/installurl
 
             run cat /etc/installurl
 
@@ -969,7 +971,8 @@ jobs:
             run command -v xz    || true
             run command -v bsdtar || true
 
-            run command -v sha256sum || true
+            run command -v  sha256sum || true
+            run command -v gsha256sum || true
 
             run export SSL_CERT_FILE="$PWD/cacert.pem"
 
@@ -977,4 +980,4 @@ jobs:
             run curl --fail -LO https://github.com/fpliu1214/perl-distribution/releases/download/5.42.2/perl-5.42.2-openbsd-7.2-amd64.tar.xz
             run tar xf perl-5.42.2-openbsd-7.2-amd64.tar.xz -C perl/ --strip-components=1
 
-            run sha256sum *.tar.xz
+            #run sha256sum *.tar.xz
